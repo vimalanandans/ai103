@@ -11,3 +11,13 @@ Review public study resources in order. Keep the review independent of question 
 - Do not absorb: the source’s dated product/API names, deployment details, thresholds, retirement dates, quota mechanics, or asserted exam format without independently confirming them against current Microsoft sources and this repository's supported lesson versions. The supplied sheet is a secondary summary and contains claims beyond the current lesson code. Avoid presenting the third-party percentages as official point weights.
 - Content change: the authoring skill and question-bank guide now require exam-pattern prompts to be checked and documented per source. No third-party service facts or question wording were copied into scored items.
 - License and attribution: the GitHub search summary states CC BY 4.0 and requests SaveMyCert credit for adaptations. This change adopts the general study-note organization and does not adapt its prose or questions. Retain attribution if material is later adapted. Confirm the upstream LICENSE file before copying any material.
+
+## Pratip Bagchi AI-103 study guide
+
+- Source: [AI-103 Study Guide repository](https://github.com/pratip-bagchi/ai-103-study-guide), especially its README and five domain chapters.
+- Reviewed: 2026-12-19.
+- Absorb: a suggested learner review order that gives early depth to the two largest domains, followed by modality and extraction topics, then a second pass over cross-domain constraints. Add an authoring check that scenarios test realistic trade-offs across Responsible AI, security, cost, performance, monitoring, and operational fit, and ask when a simpler workflow or dedicated service is the better choice.
+- Already present: the course has 18 lessons mapped to the five official domains, scenario questions, objective tagging, and balanced forms; preserve these and do not let the study order skew scored forms.
+- Do not absorb: named model recommendations, SDK version claims, current service limits, feature availability, or other implementation facts from this guide without checking current Microsoft documentation. Do not copy chapter prose, diagrams, or question wording.
+- Content change: added the suggested review sequence to the practice content guide and cross-domain scenario guidance to the course-authoring skill.
+- License and attribution: the repository has a LICENSE file, but the rendered view did not expose its terms. No text, code, diagrams, or questions were copied; check the license before adapting any material.

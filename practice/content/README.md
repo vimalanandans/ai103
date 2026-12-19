@@ -49,6 +49,10 @@ All four forms contain at least one question per lesson. These are local practic
 - 17 Search ingestion and grounding pipelines · [Course lesson](../../lessons/17-retrieval-grounding-pipelines/README.md) · [Question file](extraction/17.json)
 - 18 Document intake and extraction · [Course lesson](../../lessons/18-extract-content-documents/README.md) · [Question file](extraction/18.json)
 
+## Suggested review sequence
+
+For a first pass, study the plan-and-manage and generative/agentic lessons (01–11) in depth, then work through vision, text, speech, and information extraction (12–18). These first two domains carry the largest combined share of the published exam range. On a second pass, revisit cross-domain decisions: Responsible AI and content safety, identity and tool access, grounding, evaluation, monitoring, cost, and performance. Use lesson-level practice and targeted retrieval to check recall after each block. This sequence helps learners allocate study time; it does not change the blueprint balance of the assessment forms above.
+
 ## Edit a scenario
 
 1. Open the lesson README and the matching JSON file above. Check the course's [authoring skill](../../.agents/skills/ai103-course-authoring/SKILL.md).
