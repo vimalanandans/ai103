@@ -58,3 +58,7 @@ All four forms contain at least one question per lesson. These are local practic
 5. Run the application's `--check` and regression suite. Startup rejects duplicate families, missing lesson practice levels and scored forms that do not match the blueprint.
 
 To add a retake, add its distinct name to `forms` and distribute 20 reviewed, unused scenarios across the lesson files. Match both the domain totals and all 18 lessons. The app consumes the oldest unused form listed in the catalog for either assessment. Keep published forms available and keep their family IDs stable.
+
+## External source review process
+
+Review one guide at a time. Compare its advice and factual claims with the matching course lesson and the current official Microsoft objective. Reuse an instructional pattern when it improves practice. Add a technical fact only after checking its version, applicability, and official documentation. Attribute reusable licensed material and paraphrase it in the course's own examples. Record what was absorbed, what was not included, and why in [source reviews](SOURCE-REVIEWS.md). Do not copy another guide's question wording into the scored bank.

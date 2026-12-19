@@ -7,6 +7,7 @@ Read the owning lesson README and runbook, the lesson index, and the [Microsoft 
 
 - Use a lesson's existing demo, fixture, and support files when they explain the same idea. Teach a concrete decision or observation. Match the surface to the task, such as a portal or IaC walkthrough for resource setup.
 - Keep reviewed scenario families distinct. Vary facts or constraints to test skill transfer. Tag the objective and difficulty, cite the lesson evidence, check the key and all distractors, and give a rationale that addresses the likely mistake. Add hints that prompt reasoning without giving away the answer.
+- For external study guides, compare each claim with the current Microsoft blueprint and the owning lesson. Treat a third-party detail as a candidate until verified against official documentation. Prefer the course’s own demonstrated versions and explicitly identify stale, ambiguous, or unsupported claims. Record the source and what was adopted in the content review log.
 - Keep practice items and scored forms in separate pools. Ground drafts in public sources and manually check the facts, ambiguity, difficulty, and correct choice before they enter a scored form.
 - Verify the path a student uses. Run the local demo or its dry run where supported. Keep live calls with credentials, cost, or resource effects within the approved scope.
 
