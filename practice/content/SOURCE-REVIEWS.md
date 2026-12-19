@@ -31,3 +31,13 @@ Review public study resources in order. Keep the review independent of question 
 - Do not absorb: the clipping's detailed product settings, limits, thresholds, command parameters, exact percentages, feature availability, or sample assertions as course facts. Verify each against current Microsoft docs and the course's demonstrated versions first. Do not transfer its questions into the bank.
 - Content change: no new service facts or questions were added from this duplicate-publisher source; this entry documents the comparison and confirms the existing authoring guidance applies.
 - Attribution: retain the publisher/source attribution in the clipping. Do not reproduce its prose or question wording without checking the source's reuse terms.
+
+## Rahul Mahadik AI-103 certification study guide
+
+- Source: [AI-103 Certification Study Guide](https://github.com/rahulmahadik/ai-103-certification-study-guide).
+- Reviewed: 2026-12-19.
+- Absorb: require direct official Microsoft links for change-sensitive technical claims and pair study sections with hands-on labs that produce a visible result and can be rebuilt or dry-run from a clean setup. Keep recalled exam questions, dumps, and unofficial reports of exam content out of the course.
+- Already present: lessons already link to runnable demos and runbooks. This review strengthens the authoring and upkeep process without changing the course's lesson structure.
+- Do not absorb: the guide's precise model/service/API facts, exam rules or weights, or its explanatory prose. Verify course claims against the current Microsoft source and the course's supported version before use.
+- Content change: added source-link and lab-rebuild requirements to the course-authoring skill. No third-party facts or question wording were copied.
+- License and attribution: the repository states its writing is CC BY 4.0. No licensed text was adapted; if future changes adapt it, credit the author and link this source.
