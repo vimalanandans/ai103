@@ -21,3 +21,13 @@ Review public study resources in order. Keep the review independent of question 
 - Do not absorb: named model recommendations, SDK version claims, current service limits, feature availability, or other implementation facts from this guide without checking current Microsoft documentation. Do not copy chapter prose, diagrams, or question wording.
 - Content change: added the suggested review sequence to the practice content guide and cross-domain scenario guidance to the course-authoring skill.
 - License and attribution: the repository has a LICENSE file, but the rendered view did not expose its terms. No text, code, diagrams, or questions were copied; check the license before adapting any material.
+
+## SaveMyCert “Free AI-103 cheat sheet & exam topics” (local clipping)
+
+- Source: [local supplied clipping](../../lessons-source-3/Free%20AI-103%20cheat%20sheet%20%26%20exam%20topics.md), which identifies the SaveMyCert cheat sheet as its source.
+- Reviewed: 2026-12-19.
+- Absorb: no additional course-content change beyond the SaveMyCert review above. Its compact per-topic “How the exam tests this” prompt confirms the already adopted authoring pattern: scenarios should surface the deciding constraint, the likely misconception, and whether multiple independently required actions must be selected.
+- Already present: the course maps all 18 lessons to the five domains, has practice by lesson and difficulty, and tracks answer outcomes for targeted retrieval. Keep the practice bank and scored forms reviewed separately.
+- Do not absorb: the clipping's detailed product settings, limits, thresholds, command parameters, exact percentages, feature availability, or sample assertions as course facts. Verify each against current Microsoft docs and the course's demonstrated versions first. Do not transfer its questions into the bank.
+- Content change: no new service facts or questions were added from this duplicate-publisher source; this entry documents the comparison and confirms the existing authoring guidance applies.
+- Attribution: retain the publisher/source attribution in the clipping. Do not reproduce its prose or question wording without checking the source's reuse terms.
