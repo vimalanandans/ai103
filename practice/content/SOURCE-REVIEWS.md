@@ -41,3 +41,13 @@ Review public study resources in order. Keep the review independent of question 
 - Do not absorb: the guide's precise model/service/API facts, exam rules or weights, or its explanatory prose. Verify course claims against the current Microsoft source and the course's supported version before use.
 - Content change: added source-link and lab-rebuild requirements to the course-authoring skill. No third-party facts or question wording were copied.
 - License and attribution: the repository states its writing is CC BY 4.0. No licensed text was adapted; if future changes adapt it, credit the author and link this source.
+
+## Marco Grimaldi AI-103 study notes (preferred organization and UX reference)
+
+- Source: [AI-103 Study Notes](https://github.com/marcogrimaldi29/ai-103-study-notes).
+- Reviewed: 2026-12-19.
+- Absorb: organize learning from prerequisites to domain/lesson notes; use small decision tables, diagrams, code examples, version caveats, and concise review summaries where they clarify a lesson. For long reading pages, use a visible section outline and consistent page navigation. Preserve keyboard focus, semantic landmarks, reduced motion, and print readability.
+- Already present: the 18-lesson index and focused question workflow provide the course hierarchy and fast practice route. Keep the existing fixed answer controls and navigation behavior consistent while improving surrounding lesson content.
+- Do not absorb: copied prose, diagrams, branding, page layouts, or product/API assertions without independent official verification. Treat every external guide as a study aid, not as technical authority.
+- Content change: added hierarchy and section-writing guidance to the course-authoring skill, plus reading-page navigation and accessibility guidance to the learning-UX skill.
+- Attribution: this review uses the repository as a design reference; no text, image, diagrams, components, or code were copied. Check its reuse terms before adapting any assets or implementation.
