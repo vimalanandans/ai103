@@ -11,6 +11,7 @@ from pathlib import Path
 
 from fsrs import Card, Rating, Scheduler
 
+from guide import SECTION_IDS
 from question_bank import (ASSESSMENTS, DOMAINS, FORMS, FORM_SIZE, LEVELS, QUESTIONS, ROOT, SKILLS,
                            VERSION, matches, validate_bank)
 
@@ -71,6 +72,12 @@ CREATE TABLE IF NOT EXISTS events (
     event TEXT NOT NULL,
     details TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS reading_progress (
+    section TEXT PRIMARY KEY,
+    visited_at REAL,
+    completed INTEGER NOT NULL DEFAULT 0 CHECK(completed IN (0,1)),
+    bookmarked INTEGER NOT NULL DEFAULT 0 CHECK(bookmarked IN (0,1))
+);
 CREATE INDEX IF NOT EXISTS answers_by_skill ON items(skill, answered_at);
 """
 
@@ -91,7 +98,7 @@ def initialize():
     DATA.mkdir(parents=True, exist_ok=True)
     with closing(connect()) as db:
         version = db.execute("PRAGMA user_version").fetchone()[0]
-        if version > 3:
+        if version > 4:
             raise RuntimeError("This study database requires a newer version of the app.")
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript(SCHEMA)
@@ -107,7 +114,7 @@ def initialize():
             """CREATE UNIQUE INDEX IF NOT EXISTS active_assessment_by_series
                ON sessions(series,mode) WHERE mode IN ('baseline','checkpoint') AND archived IS NULL"""
         )
-        db.execute("PRAGMA user_version=3")
+        db.execute("PRAGMA user_version=4")
         db.commit()
     LOG.info("startup", extra={"details": {"bank_version": VERSION, "questions": len(QUESTIONS)}})
 
@@ -134,6 +141,37 @@ def event(db, name, session_id=None, **details):
 def require(condition, message):
     if not condition:
         raise UserError(message)
+
+
+def reading_progress(db):
+    entries = [
+        dict(row)
+        for row in db.execute(
+            "SELECT section, visited_at, completed, bookmarked FROM reading_progress ORDER BY visited_at DESC, section"
+        )
+        if row["section"] in SECTION_IDS
+    ]
+    recent = next((row["section"] for row in entries if row["visited_at"] is not None), None)
+    return {"recent": recent, "sections": {row["section"]: row for row in entries}}
+
+
+def update_reading(db, data):
+    section = data.get("section")
+    action = data.get("action")
+    require(isinstance(section, str) and section in SECTION_IDS, "Unknown study section.")
+    require(action in ("visit", "completed", "bookmarked"), "Unknown reading action.")
+    db.execute("INSERT OR IGNORE INTO reading_progress(section) VALUES (?)", (section,))
+    if action == "visit":
+        db.execute("UPDATE reading_progress SET visited_at=? WHERE section=?", (time.time(), section))
+    else:
+        value = data.get("value")
+        require(type(value) is bool, "Select a valid reading status.")
+        if action == "completed":
+            db.execute("UPDATE reading_progress SET completed=? WHERE section=?", (value, section))
+        else:
+            db.execute("UPDATE reading_progress SET bookmarked=? WHERE section=?", (value, section))
+        event(db, "reading_status", section=section, action=action, value=value)
+    return reading_progress(db)
 
 
 def setting(db):

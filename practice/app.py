@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from logging.handlers import RotatingFileHandler
 from urllib.parse import urlsplit
 
+import guide
 import study
 
 LOG = logging.getLogger("ai103.practice")
@@ -16,6 +17,7 @@ ASSETS = {
     "/": ("index.html", "text/html"),
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
+    "/guide.js": ("guide.js", "text/javascript"),
 }
 
 
@@ -128,6 +130,8 @@ class Handler(BaseHTTPRequestHandler):
             study.expire_sessions(db)
         with study.transaction() as db:
             if self.command == "GET":
+                if path == "/api/guide":
+                    return 200, {"pages": guide.PAGES, "source": guide.OFFICIAL_GUIDE, **study.reading_progress(db)}
                 if path == "/api/health":
                     health = study.health(db)
                     return (200 if health["ok"] else 503), health
@@ -136,6 +140,8 @@ class Handler(BaseHTTPRequestHandler):
                 if path.startswith("/api/session/"):
                     return 200, study.session_view(db, path.rsplit("/", 1)[1])
             else:
+                if path == "/api/guide":
+                    return 200, study.update_reading(db, data)
                 if path == "/api/start":
                     sid = study.start(db, data)
                     return 200, study.session_view(db, sid)
