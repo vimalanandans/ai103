@@ -78,7 +78,7 @@ particular lesson actually covers.
 
 See the [learning and dependency review](./docs/learning-and-dependencies.md) for lesson exercises, relevant assistant skills, and SDK upgrade notes.
 
-Try [AI-103 Practice](./practice/README.md) for local interactive scenarios across all 18 lessons. It includes domain and lesson filters, weak-area review, keyboard shortcuts, and independent baseline, checkpoint, and retake forms.
+Try [AI-103 Practice](./practice/README.md) for local interactive scenarios across all 18 lessons. It includes domain and lesson filters, weak-area review, keyboard shortcuts, and independent baseline, checkpoint, and retake forms. The local app also includes searchable [Study Mode](./practice/README.md#study-guide). For a complementary AI-103 study-notes organization, see [AI-103 Study Notes by Marco Grimaldi](https://marcogrimaldi29.com/ai-103-study-notes/).
 
 ### What you need first
 
