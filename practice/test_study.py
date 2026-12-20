@@ -95,14 +95,19 @@ class PracticeTests(unittest.TestCase):
                 families.update(assigned)
                 ids.append(sid)
                 study.action(db, sid, {"action": "finish"})
+            fourth = study.start(db, {"mode": "baseline", "retake": True})
+            fourth_families = {row["family"] for row in study.get_items(db, fourth)}
+            self.assertEqual(len(fourth_families), 20)
+            self.assertFalse(families & fourth_families)
+            study.action(db, fourth, {"action": "finish"})
             with self.assertRaises(study.UserError):
                 study.start(db, {"mode": "baseline", "retake": True})
             overview = study.overview(db)
             result = overview["results"]["baseline"]
-            self.assertEqual(result["id"], ids[-1])
+            self.assertEqual(result["id"], fourth)
             self.assertEqual({key: value["total"] for key, value in result["domains"].items()},
                              {"plan": 5, "generative": 7, "vision": 3, "text": 3, "extraction": 2})
-            self.assertEqual({entry["id"] for entry in overview["archived_assessments"]}, set(ids[:-1]))
+            self.assertEqual({entry["id"] for entry in overview["archived_assessments"]}, set(ids))
             self.assertFalse(overview["fresh_assessments"]["baseline"])
             checkpoint = study.start(db, {"mode": "checkpoint"})
             self.assertFalse(families & {row["family"] for row in study.get_items(db, checkpoint)})
@@ -135,6 +140,29 @@ class PracticeTests(unittest.TestCase):
             with self.assertRaises(study.UserError):
                 study.start(db, {"mode": "checkpoint"})
             self.assertNotEqual(study.start(db, {"mode": "baseline"}), sid)
+
+    def test_fresh_retake_three_uses_new_families_and_preserves_history(self):
+        with study.transaction() as db:
+            study.set_target(db, 85)
+            earlier = study.start(db, {"mode": "baseline"})
+            earlier_families = {row["family"] for row in study.get_items(db, earlier)}
+            study.action(db, earlier, {"action": "finish"})
+            fresh = study.start(db, {"mode": "baseline", "retake": True})
+            items = study.get_items(db, fresh)
+            self.assertEqual(len(items), 20)
+            self.assertFalse(earlier_families & {row["family"] for row in items})
+            self.assertEqual(study.get_session(db, fresh)["target"], 85)
+            counts = {domain: 0 for domain in study.DOMAINS}
+            for item in items:
+                counts[study.SKILLS[item["skill"]]["domain"]] += 1
+            self.assertEqual(counts, {"plan": 5, "generative": 7, "vision": 3, "text": 3, "extraction": 2})
+            self.assertIsNotNone(study.get_session(db, earlier)["archived"])
+            self.assertIn(earlier, {item["id"] for item in study.overview(db)["archived_assessments"]})
+            study.action(db, fresh, {"action": "finish"})
+            scored = study.session_view(db, fresh)
+            self.assertEqual(scored["target"], 85)
+            self.assertEqual(scored["summary"]["total"], 20)
+            self.assertEqual(study.setting(db), 85)
 
     def test_v3_migration_preserves_answers_and_reading_survives_restart(self):
         with study.transaction() as db:

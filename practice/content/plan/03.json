@@ -122,6 +122,23 @@
       "explanation": "Evaluate relevance at the actual context cutoff and report exact-ID and paraphrase queries separately. Aggregate or full-list measures can hide a drop in the evidence the model receives.",
       "hint": "",
       "misconception": "index-relevance"
+    },
+    {
+      "id": "l03-fresh-quota-metric",
+      "family": "course-fresh-quota-metric",
+      "level": "foundation",
+      "pool": "retake-3",
+      "prompt": "A model service throttles requests during short bursts even though daily traffic remains low. Which measurements should the team compare with its deployment limits?",
+      "choices": [
+        "Requests and tokens per time window",
+        "Total daily requests and average response length",
+        "Search queries and index size",
+        "Model latency and deployment uptime"
+      ],
+      "answer": 0,
+      "explanation": "Total daily requests and average response length",
+      "hint": "",
+      "misconception": "quota-metric"
     }
   ]
 }

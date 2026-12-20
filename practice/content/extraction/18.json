@@ -122,6 +122,23 @@
       "explanation": "Correct syntax is insufficient. The value must match the evidence on the source page.",
       "hint": "",
       "misconception": "field-verification"
+    },
+    {
+      "id": "l18-fresh-grounded-field-review",
+      "family": "course-fresh-grounded-field-review",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "A document analyzer returns a low-confidence invoice total. The workflow must prevent unsupported totals from reaching payment. What should it do?",
+      "choices": [
+        "Check the source evidence and route uncertain values for review",
+        "Round the value and pass it when the output schema is valid",
+        "Use the largest line item when the total is uncertain",
+        "Retry extraction until a high-confidence value appears"
+      ],
+      "answer": 0,
+      "explanation": "A valid field shape does not establish the value. Verify its source and review uncertain extraction before a payment action.",
+      "hint": "",
+      "misconception": "grounded-field-review"
     }
   ]
 }

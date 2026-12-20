@@ -156,6 +156,23 @@
       "explanation": "Segmentation and timestamps align recognized turns with the source audio.",
       "hint": "",
       "misconception": "speech-segmentation"
+    },
+    {
+      "id": "l16-fresh-speech-audio-signal",
+      "family": "course-fresh-speech-audio-signal",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "A call review must assess speaker emotion from vocal tone as well as the words. Which input should the evaluation preserve?",
+      "choices": [
+        "The original audio signal with reference labels",
+        "A transcript with punctuation and speaker names",
+        "A summary of the conversation with sentiment tags",
+        "A translation of the transcript into a second language"
+      ],
+      "answer": 0,
+      "explanation": "A transcript omits acoustic features. Preserve audio and reference labels when testing tone that depends on vocal delivery.",
+      "hint": "",
+      "misconception": "speech-audio-signal"
     }
   ]
 }

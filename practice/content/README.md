@@ -61,6 +61,8 @@ For a first pass, study the plan-and-manage and generative/agentic lessons (01â€
 4. Review the question against the source, check that one answer satisfies the constraints, and check that distractors fail for a clear reason. Preserve provenance in the lesson-level `source` field and cross-check Microsoft Learn when service behavior matters.
 5. Run the application's `--check` and regression suite. Startup rejects duplicate families, missing lesson practice levels and scored forms that do not match the blueprint.
 
+The `retake-3` form adds 20 reviewed scenarios with a 5/7/3/3/2 domain split. It becomes available after earlier forms have been used. Fresh forms exclude all families assigned in completed, archived, or unfinished assessment attempts.
+
 To add a retake, add its distinct name to `forms` and distribute 20 reviewed, unused scenarios across the lesson files. Match both the domain totals and all 18 lessons. The app consumes the oldest unused form listed in the catalog for either assessment. Keep published forms available and keep their family IDs stable.
 
 ## External source review process

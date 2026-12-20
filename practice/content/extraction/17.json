@@ -122,6 +122,23 @@
       "explanation": "Checking each intermediate stage localizes the first missing evidence.",
       "hint": "",
       "misconception": "project-health"
+    },
+    {
+      "id": "l17-fresh-index-projection-gap",
+      "family": "course-fresh-index-projection-gap",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A skillset extracts text from a scanned PDF, but a direct lookup cannot find that text in the child index. Which stage should be checked next?",
+      "choices": [
+        "The projection and field mapping from enriched output to child documents",
+        "The answer model's context size",
+        "The semantic ranker configuration for returned documents",
+        "The final response's citation formatting"
+      ],
+      "answer": 0,
+      "explanation": "Extraction succeeded, so verify that enriched text is mapped into the projected child documents and searchable fields.",
+      "hint": "",
+      "misconception": "index-projection-gap"
     }
   ]
 }

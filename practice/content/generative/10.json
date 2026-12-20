@@ -122,6 +122,23 @@
       "explanation": "Scoped state and authorization protect context boundaries between users.",
       "hint": "",
       "misconception": "context-isolation"
+    },
+    {
+      "id": "l10-fresh-customer-state-isolation",
+      "family": "course-fresh-customer-state-isolation",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A support app serves multiple customers. It stores conversation state and exposes an order lookup tool. What design prevents one customer's context from affecting another customer's request?",
+      "choices": [
+        "Bind state to the authenticated customer and authorize each lookup for that customer",
+        "Start a new conversation but let the lookup search all customer orders",
+        "Share one state store and remove customer identifiers from displayed answers",
+        "Filter tool results after the agent has already used them"
+      ],
+      "answer": 0,
+      "explanation": "Scope both stored context and the data lookup to the authenticated customer. Hiding identifiers after retrieval does not enforce access boundaries.",
+      "hint": "",
+      "misconception": "customer-state-isolation"
     }
   ]
 }

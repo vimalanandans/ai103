@@ -122,6 +122,23 @@
       "explanation": "The user's task authorizes analysis, while content in the screenshot does not authorize an action.",
       "hint": "",
       "misconception": "evidence-vs-instruction"
+    },
+    {
+      "id": "l14-fresh-artifact-watermark",
+      "family": "course-fresh-artifact-watermark",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "A publishing pipeline crops generated advertisements after review. Policy requires a visible watermark on the delivered image. When should the final check occur?",
+      "choices": [
+        "After cropping, on the image being published",
+        "Before cropping, on the original generated image",
+        "During prompt review, before generation",
+        "On the editor preview, before export"
+      ],
+      "answer": 0,
+      "explanation": "Before cropping, on the original generated image",
+      "hint": "",
+      "misconception": "artifact-watermark"
     }
   ]
 }

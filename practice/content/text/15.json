@@ -156,6 +156,40 @@
       "explanation": "Aspect-level results preserve which feature a sentiment describes.",
       "hint": "",
       "misconception": "text-tone"
+    },
+    {
+      "id": "l15-fresh-pii-output",
+      "family": "course-fresh-pii-output",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "A message processor must detect and redact phone numbers before saving user text. Which result should it validate?",
+      "choices": [
+        "Detected phone entities and the redacted output",
+        "Sentiment labels and confidence scores",
+        "Translation quality and target language",
+        "Topic labels and document summaries"
+      ],
+      "answer": 0,
+      "explanation": "Phone-number PII detection and redaction address the privacy requirement. Sentiment, translation, and topic classification do not.",
+      "hint": "",
+      "misconception": "pii-output"
+    },
+    {
+      "id": "l15-fresh-ambiguous-translation",
+      "family": "course-fresh-ambiguous-translation",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "Two translations are fluent, but a warning about a required safety step changed meaning in one version. What evaluation change addresses this risk?",
+      "choices": [
+        "Add labeled warning examples and review meaning against approved terminology",
+        "Compare average character counts across the translations",
+        "Measure response time on the same warning examples",
+        "Check language detection confidence on the source text"
+      ],
+      "answer": 0,
+      "explanation": "The risk concerns preserving meaning in warnings. Representative labeled examples and terminology review test that directly.",
+      "hint": "",
+      "misconception": "ambiguous-translation"
     }
   ]
 }

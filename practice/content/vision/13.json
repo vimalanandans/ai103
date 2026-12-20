@@ -122,6 +122,23 @@
       "explanation": "Stable identifiers and visible evidence make the claim traceable.",
       "hint": "",
       "misconception": "multi-photo"
+    },
+    {
+      "id": "l13-fresh-video-location",
+      "family": "course-fresh-video-location",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A reviewer must verify each time a forklift enters a restricted area in a long video. Which output supports locating and checking each event?",
+      "choices": [
+        "Time-stamped segments with visual descriptions of the entry and area",
+        "One caption summarizing the full video's activity",
+        "A video-level label indicating forklift presence",
+        "A transcript of spoken audio without visual time markers"
+      ],
+      "answer": 0,
+      "explanation": "Time stamps locate events and segment descriptions support visual verification of the restricted area. A whole-video label cannot tie evidence to each occurrence.",
+      "hint": "",
+      "misconception": "video-location"
     }
   ]
 }

@@ -122,6 +122,23 @@
       "explanation": "Relevance tests whether it solves the requested problem.",
       "hint": "",
       "misconception": "relevance-gate"
+    },
+    {
+      "id": "l09-fresh-tool-process-eval",
+      "family": "course-fresh-tool-process-eval",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "An agent answers correctly, but the task requires it to check a live inventory tool. The trace shows no tool call. How should the run be evaluated?",
+      "choices": [
+        "Credit answer correctness separately and mark the required tool-use step as failed",
+        "Pass the run because the final answer was correct",
+        "Fail only if the answer's wording differs from the expected response",
+        "Assume the tool ran because the answer included current inventory"
+      ],
+      "answer": 0,
+      "explanation": "Task outcome and process are separate measures. The answer may be correct while the required tool use was not performed.",
+      "hint": "",
+      "misconception": "tool-process-eval"
     }
   ]
 }

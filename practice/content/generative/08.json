@@ -122,6 +122,23 @@
       "explanation": "Version and applicability metadata let the app select and explain the relevant evidence.",
       "hint": "",
       "misconception": "multiple-evidence"
+    },
+    {
+      "id": "l08-fresh-revision-grounding",
+      "family": "course-fresh-revision-grounding",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A user asks which policy applied on a date last year. Retrieval returns the current policy and an older version with conflicting terms. What should the application use to select evidence?",
+      "choices": [
+        "Effective dates and applicability metadata, then cite the matching version",
+        "The document with the highest similarity score, regardless of date",
+        "The most recently uploaded file, regardless of its effective date",
+        "A summary that combines both versions into one rule"
+      ],
+      "answer": 0,
+      "explanation": "The event date determines applicability. Similarity or upload time alone can select a version that was not in force. Keep the matching source reference for verification.",
+      "hint": "",
+      "misconception": "revision-grounding"
     }
   ]
 }

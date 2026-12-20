@@ -122,6 +122,23 @@
       "explanation": "Testing the actual principal and operation verifies the required permission.",
       "hint": "",
       "misconception": "role-test"
+    },
+    {
+      "id": "l04-fresh-runtime-identity",
+      "family": "course-fresh-runtime-identity",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "A CI identity can deploy a model. The running application uses a managed identity and receives a forbidden response when calling inference. What should the operator verify?",
+      "choices": [
+        "The app identity's inference permission on the serving resource",
+        "The CI identity's deployment permission on the project",
+        "The app identity's subscription billing role",
+        "The developer identity's project administrator role"
+      ],
+      "answer": 0,
+      "explanation": "The runtime call uses the app's managed identity and inference permission. CI deployment access and developer access do not grant the runtime permission.",
+      "hint": "",
+      "misconception": "runtime-identity"
     }
   ]
 }

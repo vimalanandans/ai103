@@ -122,6 +122,23 @@
       "explanation": "A separately tested deployment and controlled routing make rollback possible.",
       "hint": "",
       "misconception": "deployment-rollout"
+    },
+    {
+      "id": "l02-fresh-processing-boundary",
+      "family": "course-fresh-processing-boundary",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A workload must keep model processing within the EU data boundary. Its resource is deployed in an EU region, but the model uses Global Standard. Which change addresses the processing requirement?",
+      "choices": [
+        "Select a supported EU data-zone deployment type",
+        "Keep Global Standard and move the app into the EU",
+        "Keep Global Standard and enable a private endpoint",
+        "Select a regional app host and retain the model deployment"
+      ],
+      "answer": 0,
+      "explanation": "The app host and network path do not constrain where a global model deployment processes prompts. Select a deployment type with the required processing boundary and verify model availability.",
+      "hint": "",
+      "misconception": "processing-boundary"
     }
   ]
 }

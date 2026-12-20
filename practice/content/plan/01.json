@@ -122,6 +122,23 @@
       "explanation": "Current inventory belongs to the source system and can be fetched through a tool.",
       "hint": "",
       "misconception": "inventory-call"
+    },
+    {
+      "id": "l01-fresh-model-modalities",
+      "family": "course-fresh-model-modalities",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "An intake service receives a scanned equipment photo and must return a short explanation of visible damage. Which capability should the team validate first?",
+      "choices": [
+        "A model that accepts images and returns text",
+        "A text embedding model that returns vectors",
+        "A speech model that returns transcripts",
+        "A text model that returns structured labels"
+      ],
+      "answer": 0,
+      "explanation": "The request requires visual input and a textual description. Embeddings, speech transcription, and text-only input do not inspect the photo.",
+      "hint": "",
+      "misconception": "model-modalities"
     }
   ]
 }

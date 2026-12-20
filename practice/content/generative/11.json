@@ -122,6 +122,23 @@
       "explanation": "A required gate is enforced by application logic rather than probabilistic routing.",
       "hint": "",
       "misconception": "deterministic-gate"
+    },
+    {
+      "id": "l11-fresh-side-effect-retry",
+      "family": "course-fresh-side-effect-retry",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A payment tool times out after an approved charge. The payment provider may have completed it. What should the workflow do before retrying?",
+      "choices": [
+        "Check the provider state or retry with the same idempotency key",
+        "Request a second approval and submit a new payment identifier",
+        "Retry with a new identifier so the timed-out request is isolated",
+        "Treat the timeout as proof that the payment did not happen"
+      ],
+      "answer": 0,
+      "explanation": "A timeout does not establish whether a side effect committed. Check provider state or use the same idempotency key to avoid a duplicate charge.",
+      "hint": "",
+      "misconception": "side-effect-retry"
     }
   ]
 }

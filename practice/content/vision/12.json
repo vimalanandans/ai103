@@ -122,6 +122,23 @@
       "explanation": "Generation parameters can control geometry when the service offers them.",
       "hint": "",
       "misconception": "size-control"
+    },
+    {
+      "id": "l12-fresh-async-terminal",
+      "family": "course-fresh-async-terminal",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "A video generation request returns an operation ID. Polling later returns a terminal failed status. What should the client do?",
+      "choices": [
+        "Stop polling and report the failure without presenting an output",
+        "Continue polling until a video URL appears",
+        "Submit the same operation ID as a new generation request",
+        "Present the operation ID as the completed video"
+      ],
+      "answer": 0,
+      "explanation": "A terminal failure ends the operation. The client should report it and avoid representing an operation ID as generated media.",
+      "hint": "",
+      "misconception": "async-terminal"
     }
   ]
 }

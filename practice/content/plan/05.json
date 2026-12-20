@@ -122,6 +122,23 @@
       "explanation": "Escalation creates an explicit oversight path for uncertain consequential cases.",
       "hint": "",
       "misconception": "review-risk"
+    },
+    {
+      "id": "l05-fresh-safety-slices",
+      "family": "course-fresh-safety-slices",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A safety evaluation passes overall. Reviewers suspect a higher false-positive rate on dialect-specific safe requests. Which analysis can confirm the concern?",
+      "choices": [
+        "Compare false-positive rates on labeled safe examples by dialect",
+        "Compare overall block rates on a larger mixed dataset",
+        "Compare unsafe request detection rates by deployment",
+        "Compare response latency across dialects"
+      ],
+      "answer": 0,
+      "explanation": "The suspected issue is safe requests being incorrectly blocked. Label safe dialect examples and report false positives by dialect so the aggregate cannot hide the difference.",
+      "hint": "",
+      "misconception": "safety-slices"
     }
   ]
 }

@@ -156,6 +156,23 @@
       "explanation": "Include the normalized question, evidence revision, and caller access scope in the cache identity. Otherwise an answer can be reused for a different question, a superseded source, or someone without access.",
       "hint": "",
       "misconception": "cache-scope"
+    },
+    {
+      "id": "l07-fresh-fallback-budget",
+      "family": "course-fresh-fallback-budget",
+      "level": "applied",
+      "pool": "retake-3",
+      "prompt": "A low-cost model handles routine requests. A labeled uncertainty signal identifies harder cases, but the team has a strict latency budget. Which evaluation best informs a fallback policy?",
+      "choices": [
+        "Measure quality, latency, and cost for routine and escalated cases on a fixed test set",
+        "Measure average answer length across random requests",
+        "Compare only the fallback model's quality on difficult examples",
+        "Send all requests to both models and compare their token counts"
+      ],
+      "answer": 0,
+      "explanation": "The policy trades quality against latency and cost. A fixed set with the routine and escalation slices measures the impact of selective routing.",
+      "hint": "",
+      "misconception": "fallback-budget"
     }
   ]
 }

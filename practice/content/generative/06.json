@@ -156,6 +156,40 @@
       "explanation": "Retry decisions should reflect whether the failure can recover.",
       "hint": "",
       "misconception": "client-errors"
+    },
+    {
+      "id": "l06-fresh-structured-recovery",
+      "family": "course-fresh-structured-recovery",
+      "level": "challenge",
+      "pool": "retake-3",
+      "prompt": "A model returns valid JSON with an order number, but the number does not exist in the authorized order lookup. The next step can issue a refund. What should the application do?",
+      "choices": [
+        "Verify the order through the authorized source and stop if it cannot be confirmed",
+        "Proceed because the response matches the JSON schema",
+        "Ask the model to repeat the same order number with higher confidence",
+        "Use the most recent order for the customer without checking the returned number"
+      ],
+      "answer": 0,
+      "explanation": "A valid shape does not prove the identifier is real or authorized. Confirm it with the source of truth before allowing a refund.",
+      "hint": "",
+      "misconception": "structured-recovery"
+    },
+    {
+      "id": "l06-fresh-endpoint-identity",
+      "family": "course-fresh-endpoint-identity",
+      "level": "foundation",
+      "pool": "retake-3",
+      "prompt": "A Python client gets an authorization error against the expected project endpoint. Which pair should be checked first?",
+      "choices": [
+        "The authenticated principal and its role on the project resource",
+        "The deployment's display name and model family",
+        "The resource group's location and application port",
+        "The user's prompt and model temperature"
+      ],
+      "answer": 0,
+      "explanation": "The deployment's display name and model family",
+      "hint": "",
+      "misconception": "endpoint-identity"
     }
   ]
 }
