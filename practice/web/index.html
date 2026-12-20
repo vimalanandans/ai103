@@ -6,12 +6,14 @@
   <title>AI-103 Practice</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
+  <script src="/guide.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="/" aria-label="AI-103 Practice home"><span class="brand-mark">AI</span><span>AI-103 Practice</span></a>
     <nav aria-label="Main navigation">
       <button id="practice-tab" type="button" class="nav-button" aria-current="page">Practice</button>
+      <button id="study-tab" type="button" class="nav-button">Study</button>
       <button id="weak-tab" type="button" class="nav-button">Weak areas</button>
       <button id="assessment-tab" type="button" class="nav-button">Checkpoints</button>
       <button id="progress-tab" type="button" class="nav-button">Progress</button>
@@ -21,6 +23,41 @@
 
   <main>
     <div id="message" role="status" aria-live="polite" hidden></div>
+
+    <section id="guide-view" hidden aria-labelledby="guide-title">
+      <a class="guide-skip" href="#guide-title">Skip to study notes</a>
+      <div class="guide-layout">
+        <aside class="sheet guide-sidebar">
+          <label for="guide-search">Search study notes</label>
+          <input id="guide-search" type="search" autocomplete="off">
+          <div id="guide-results" aria-live="polite" hidden></div>
+          <details id="guide-menu" open>
+            <summary>Study sections</summary>
+            <nav id="guide-nav" aria-label="Study sections"></nav>
+          </details>
+          <div id="guide-resume"></div>
+        </aside>
+        <article class="sheet guide-article">
+          <p id="guide-page-title" class="eyebrow"></p>
+          <h1 id="guide-title" tabindex="-1"></h1>
+          <div class="guide-controls">
+            <button class="quiet" id="guide-completed" type="button">Mark complete</button>
+            <button class="quiet" id="guide-bookmarked" type="button">Bookmark</button>
+          </div>
+          <div id="guide-body"></div>
+          <p id="guide-lesson-links" class="guide-controls" hidden>
+            <a id="guide-source">Course lesson and demo instructions</a>
+            <button id="guide-practice" type="button" class="primary">Practice this lesson</button>
+          </p>
+          <p><a id="guide-official">Microsoft AI-103 study guide</a></p>
+          <nav id="guide-pager" aria-label="Previous and next study sections"></nav>
+        </article>
+        <aside class="sheet guide-outline-box">
+          <h2>On this page</h2>
+          <nav id="guide-outline" aria-label="Topics in this section"></nav>
+        </aside>
+      </div>
+    </section>
 
     <section id="lobby" aria-labelledby="lobby-title">
       <div class="lobby-heading">

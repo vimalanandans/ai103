@@ -127,3 +127,44 @@ dialog dd { margin: 0; }
   .action-group kbd, #previous span, #next span { display: none; }
   .action-group:last-child .primary { width: 94px; }
 }
+
+/* Study guide uses the practice theme and its existing focus treatment. */
+.guide-layout { display: grid; grid-template-columns: minmax(175px, 1fr) minmax(0, 3fr) minmax(145px, .85fr); gap: 16px; align-items: start; }
+.guide-sidebar, .guide-outline-box { padding: 16px; }
+.guide-outline-box h2 { font-size: 1.3rem; }
+.guide-sidebar input { width: 100%; margin: 6px 0 12px; }
+.guide-sidebar summary { cursor: pointer; font-weight: 700; }
+.guide-sidebar nav, .guide-outline-box nav, #guide-resume, #guide-results { display: grid; gap: 3px; margin-top: 8px; }
+.guide-sidebar a, .guide-outline-box a { display: block; padding: 6px; border-radius: 5px; }
+.guide-sidebar a[aria-current], .guide-outline-box a[aria-current] { background: var(--mint-bg); font-weight: 750; }
+.guide-article { display: grid; gap: 20px; min-width: 0; padding: clamp(18px, 4vw, 34px); }
+.guide-article h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.guide-article p { max-width: 72ch; }
+#guide-body { display: grid; gap: 16px; }
+.guide-article pre { overflow: auto; margin: 0; padding: 12px; background: var(--background); border-radius: 6px; }
+.guide-article table { border-collapse: collapse; text-align: left; width: 100%; }
+.guide-article th, .guide-article td { border-bottom: 1px solid var(--line); padding: 8px; }
+.guide-recall { padding: 12px; background: var(--mint-bg); border-radius: 6px; }
+.guide-controls, #guide-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.guide-controls { min-height: 42px; }
+.guide-controls .quiet { border-color: var(--line); }
+.guide-controls [aria-pressed="true"] { background: var(--mint-bg); }
+.guide-skip { position: absolute; left: -9999px; }
+.guide-skip:focus { position: static; }
+@media (max-width: 950px) {
+  .guide-layout { grid-template-columns: minmax(155px, 1fr) minmax(0, 3fr); }
+  .guide-outline-box { grid-column: 2; grid-row: 1; }
+  .guide-article { grid-column: 2; grid-row: 2; }
+  .guide-sidebar { grid-row: 1 / span 2; }
+}
+@media (max-width: 640px) {
+  .guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .guide-outline-box, .guide-article, .guide-sidebar { grid-column: auto; grid-row: auto; }
+  .guide-outline-box { grid-row: 2; }
+}
+@media print {
+  body:has(#guide-view:not([hidden])) .site-header,
+  .guide-sidebar, .guide-outline-box, .guide-controls, #guide-pager, .guide-skip { display: none; }
+  .guide-layout, .guide-article { display: block; }
+  #guide-body { margin-top: 18px; }
+}

@@ -136,6 +136,31 @@ class PracticeTests(unittest.TestCase):
                 study.start(db, {"mode": "checkpoint"})
             self.assertNotEqual(study.start(db, {"mode": "baseline"}), sid)
 
+    def test_v3_migration_preserves_answers_and_reading_survives_restart(self):
+        with study.transaction() as db:
+            sid = study.start(db, {"mode": "practice", "count": 5})
+            study.action(db, sid, {"action": "select", "position": 0, "choice": 2})
+            db.execute("DROP TABLE reading_progress")
+            db.execute("PRAGMA user_version=3")
+        study.initialize()
+        with study.transaction() as db:
+            self.assertEqual(study.session_view(db, sid)["question"]["choice"], 2)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 4)
+            study.update_reading(db, {"section": "lesson-05", "action": "visit"})
+            for action in ("completed", "bookmarked"):
+                study.update_reading(db, {"section": "lesson-05", "action": action, "value": True})
+        study.initialize()
+        with study.transaction() as db:
+            progress = study.reading_progress(db)
+            self.assertEqual(progress["recent"], "lesson-05")
+            self.assertTrue(progress["sections"]["lesson-05"]["completed"])
+            self.assertTrue(progress["sections"]["lesson-05"]["bookmarked"])
+            progress = study.update_reading(db, {"section": "lesson-05", "action": "completed", "value": False})
+            self.assertFalse(progress["sections"]["lesson-05"]["completed"])
+            self.assertTrue(progress["sections"]["lesson-05"]["bookmarked"])
+            with self.assertRaises(study.UserError):
+                study.update_reading(db, {"section": "/unknown", "action": "visit"})
+
     def test_expiry_scores_saved_assessment_choices_once(self):
         with study.transaction() as db:
             sid = study.start(db, {"mode": "baseline", "timer": "down", "minutes": 1})

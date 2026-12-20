@@ -8,7 +8,7 @@ Follow the course demos from identity and endpoint configuration through client 
 # Illustrative configuration boundary used by a local app
 from os import environ
 
-project_endpoint = environ["PROJECT_ENDPOINT"]
+project_endpoint = environ["FOUNDRY_PROJECT_ENDPOINT"]
 model_deployment = environ["MODEL_DEPLOYMENT_NAME"]
 ```
 

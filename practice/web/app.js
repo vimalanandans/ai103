@@ -247,6 +247,7 @@ function renderLobby() {
 }
 
 function updateTimer() {
+  if (!$("guide-view").hidden) return;
   if (!session || session.timer === "none") {
     $("timer").textContent = "";
     return;
@@ -425,6 +426,12 @@ function primaryAction() {
 
 function switchTab(name) {
   run(async () => {
+    if (!$("guide-view").hidden && name === "practice") {
+      await returnFromGuide();
+      return;
+    }
+    $("guide-view").hidden = true;
+    $("study-tab").removeAttribute("aria-current");
     await refresh();
     session = null;
     tab = name;
@@ -539,7 +546,7 @@ document.addEventListener("keydown", (event) => {
     $("help-dialog").showModal();
     return;
   }
-  if (!session || event.repeat || busy) return;
+  if (!session || !$("guide-view").hidden || event.repeat || busy) return;
   const shortcuts = {
     "1": () => choose(0), "2": () => choose(1), "3": () => choose(2), "4": () => choose(3),
     arrowleft: () => navigate(session.position - 1), arrowright: () => navigate(session.position + 1),
@@ -559,6 +566,8 @@ run(async () => {
   const compact = localStorage.getItem("ai103-compact") === "true";
   $("compact").checked = compact;
   const id = window.location.hash.match(/^#session-([a-f0-9]{32})$/)?.[1];
+  const guideId = location.hash.match(/^#study\/([a-z0-9-]+)$/)?.[1];
   if (id) await showSession(await api("session/" + id), true);
+  else if (guideId) await showGuide(guideId);
   else renderLobby();
 });

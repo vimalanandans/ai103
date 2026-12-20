@@ -11,6 +11,14 @@ uv run --locked python app.py
 
 Open [AI-103 Practice](http://127.0.0.1:8765/). The app binds to loopback and the practice sessions use local data. The first install needs package access. The lesson demos linked from the app can still require Azure.
 
+## Study guide
+
+Click **Study** in the app header. Start with Foundations, then use the five domains, SDK deep dive, and Exam Tips to review the 18 lessons. Search works across the guide and each topic has a link you can reopen directly.
+
+Use **Mark complete** and **Bookmark** to keep track of reading. **Continue reading** opens your last topic. The local SQLite database stores these controls independently of quiz results. Bookmark and completion changes appear as reading status events in local diagnostics. Click **Practice this lesson** to preselect the lesson in practice setup, or click **Practice** in the header to return to the session you left. Active timers continue while you read.
+
+Guide Markdown lives in [guide/](guide/). [guide.py](guide.py) orders the pages and validates the course mapping. Use stable IDs in headings such as `## lesson-06 | Topic title` so links and reading state survive edits. The local renderer supports paragraphs, links, bold text, inline code, fenced code, and decision tables.
+
 ## Study flow
 
 1. Take the 20-question baseline before studying to get a starting score.
