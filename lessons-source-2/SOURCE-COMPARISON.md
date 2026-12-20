@@ -5,12 +5,12 @@
 | Source | Shape | Best role |
 | --- | --- | --- |
 | [Current 18 lesson course](../lessons/README.md) | 18 exam objective mapped lessons, each with a runnable demo, isolated `uv.lock`, setup notes, and often a recording runbook | The maintained, reproducible course path |
-| [Source 2 episode guides](../lessons-source-2/guides) | 26 long-form episode guides with architecture explanations, trade-off tables, code walkthroughs, and checklists | Optional reading and source material for deeper explanations |
-| [Source 2 episode code](../lessons-source-2/code) | 26 sample projects, generally using `requirements.txt` and individual README files | Examples to review, selectively adapt, and validate before teaching |
+| [Source 2 episode guides](./guides) | 26 long-form episode guides with architecture explanations, trade-off tables, code walkthroughs, and checklists | Optional reading and source material for deeper explanations |
+| [Source 2 episode code](./code) | 26 sample projects, generally using `requirements.txt` and individual README files | Examples to review, selectively adapt, and validate before teaching |
 
 Source 2 is organized as a video episode sequence. Its numbering does not map one-to-one to the 18 lesson objective domains. Treat each comparison below as a topic match, not as equivalence between episode numbers.
 
-For the full episode by episode crosswalk and study links, see the [companion index](../lessons-source-2/README.md).
+For the full episode by episode crosswalk and study links, see the [companion index](./README.md).
 
 ## Topic map
 

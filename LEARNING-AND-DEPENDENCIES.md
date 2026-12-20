@@ -1,16 +1,16 @@
 # AI-103 learning and dependency review
 
-This course has 18 lessons and 17 independent Python environments. Lesson 04 teaches Azure security through the portal, PowerShell, and Bicep. Four lessons also include a Node demo. The [infrastructure guide](../infra/README.md) explains how to provision the Foundry account, project, and model deployment. Read the lesson runbook before making calls that consume Azure quota.
+This course has 18 lessons and 17 independent Python environments. Lesson 04 teaches Azure security through the portal, PowerShell, and Bicep. Four lessons also include a Node demo. The [infrastructure guide](./infra/README.md) explains how to provision the Foundry account, project, and model deployment. Read the lesson runbook before making calls that consume Azure quota.
 
 ## What to practice
 
 | Lessons | Skill to request if installed | Exercise |
 | --- | --- | --- |
-| [01](../lessons/01-choose-foundry-services)–[04](../lessons/04-manage-monitor-secure-ai) | `azure-identity-py`, `azure-monitor-opentelemetry-ts` for TypeScript examples | Explain which identity `AzureCliCredential` uses, which resource grants that identity access, and which deployment name the app sends. Follow a request into its trace. |
-| [05](../lessons/05-responsible-ai-generative-agentic), [09](../lessons/09-build-generative-apps-foundry), [14](../lessons/14-responsible-ai-multimodal) | `agent-evaluation` | Build three evaluation cases covering a correct answer, missing evidence, and an ambiguous request. Record the grading rule and examine each failure with a trace. |
-| [08](../lessons/08-build-generative-apps-foundry), [17](../lessons/17-retrieval-grounding-pipelines) | `azure-search-documents-ts` for SDK concepts, `embedding-strategies` for retrieval design | Inspect the retrieved passages for one question. Change the chunking or ranking strategy and compare the evidence before comparing the generated answers. For Python calls, consult the Python SDK reference. |
-| [10](../lessons/10-build-agents-foundry), [11](../lessons/11-build-agents-foundry) | `agent-tool-builder`, `ai-agents-architect` | Explain the tool schema, argument validation, and handoff separately. Trace what happens when approval is declined or a tool returns an error. |
-| [12](../lessons/12-image-video-generation)–[16](../lessons/16-speech-solutions), [18](../lessons/18-extract-content-documents) | `evaluation` | Define what success looks like for each modality. For extraction, compare a field with the source page and keep missing fields distinct from values inferred by the model. |
+| [01](./lessons/01-choose-foundry-services)–[04](./lessons/04-manage-monitor-secure-ai) | `azure-identity-py`, `azure-monitor-opentelemetry-ts` for TypeScript examples | Explain which identity `AzureCliCredential` uses, which resource grants that identity access, and which deployment name the app sends. Follow a request into its trace. |
+| [05](./lessons/05-responsible-ai-generative-agentic), [09](./lessons/09-build-generative-apps-foundry), [14](./lessons/14-responsible-ai-multimodal) | `agent-evaluation` | Build three evaluation cases covering a correct answer, missing evidence, and an ambiguous request. Record the grading rule and examine each failure with a trace. |
+| [08](./lessons/08-build-generative-apps-foundry), [17](./lessons/17-retrieval-grounding-pipelines) | `azure-search-documents-ts` for SDK concepts, `embedding-strategies` for retrieval design | Inspect the retrieved passages for one question. Change the chunking or ranking strategy and compare the evidence before comparing the generated answers. For Python calls, consult the Python SDK reference. |
+| [10](./lessons/10-build-agents-foundry), [11](./lessons/11-build-agents-foundry) | `agent-tool-builder`, `ai-agents-architect` | Explain the tool schema, argument validation, and handoff separately. Trace what happens when approval is declined or a tool returns an error. |
+| [12](./lessons/12-image-video-generation)–[16](./lessons/16-speech-solutions), [18](./lessons/18-extract-content-documents) | `evaluation` | Define what success looks like for each modality. For extraction, compare a field with the source page and keep missing fields distinct from values inferred by the model. |
 
 These names refer to optional assistant skills. The lessons can be completed from the runbooks and SDK references. A prompt to start with is “Use `agent-tool-builder` to walk me through Lesson 10. Show where the schema comes from, then ask me to predict the behavior for a missing argument.”
 
@@ -49,10 +49,10 @@ Use Node 22 or later. Each Node lesson has its own npm lockfile and reads an opt
 
 | Lesson | Upgrade | What to inspect |
 | --- | --- | --- |
-| [07](../lessons/07-optimize-operationalize-genai/node-demo) | OpenAI JavaScript 7.79.0 | The Azure client sends chat messages and uses the deployment name as the model. [Migration notes](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/migration-javascript) |
-| [10](../lessons/10-build-agents-foundry/node-demo) | Bot Builder 4.23.3, Restify 12.1.0 | The local bot keeps the same message route. |
-| [13](../lessons/13-multimodal-understanding/node-demo) | Built-in `fetch` | The classifier sends the image bytes and prediction key directly to the documented endpoint. [Custom Vision API](https://learn.microsoft.com/en-us/rest/api/customvision/image-classifier/classify-image?view=rest-customvision-v3.1) |
-| [15](../lessons/15-language-model-text-analysis/node-demo) | Azure Text Translation 2.0.0 | Set `TRANSLATOR_REGION` alongside the endpoint and key. The target language now lives inside the request body. [Translator SDK 2.0](https://learn.microsoft.com/en-us/javascript/api/overview/azure/ai-translation-text-rest-readme?view=azure-node-latest) |
+| [07](./lessons/07-optimize-operationalize-genai/node-demo) | OpenAI JavaScript 7.79.0 | The Azure client sends chat messages and uses the deployment name as the model. [Migration notes](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/migration-javascript) |
+| [10](./lessons/10-build-agents-foundry/node-demo) | Bot Builder 4.23.3, Restify 12.1.0 | The local bot keeps the same message route. |
+| [13](./lessons/13-multimodal-understanding/node-demo) | Built-in `fetch` | The classifier sends the image bytes and prediction key directly to the documented endpoint. [Custom Vision API](https://learn.microsoft.com/en-us/rest/api/customvision/image-classifier/classify-image?view=rest-customvision-v3.1) |
+| [15](./lessons/15-language-model-text-analysis/node-demo) | Azure Text Translation 2.0.0 | Set `TRANSLATOR_REGION` alongside the endpoint and key. The target language now lives inside the request body. [Translator SDK 2.0](https://learn.microsoft.com/en-us/javascript/api/overview/azure/ai-translation-text-rest-readme?view=azure-node-latest) |
 
 ### Upgrade exercises
 
@@ -60,6 +60,6 @@ Use Node 22 or later. Each Node lesson has its own npm lockfile and reads an opt
 2. **Start with one Search lesson.** Use the Azure AI Search client in Lesson 08 and compare retrieved documents and citations with the same source corpus and question. A correct import cannot establish that retrieval behavior stayed the same.
 3. **Move Foundry, orchestration, and OpenAI together when required.** Check the Foundry integration's supported SDK range before upgrading Azure AI Projects. Projects releases from 2.5 require OpenAI 3 according to the integration's package notes. The latest Foundry and orchestration releases in the table require Python 3.11, which replaces the prior Python 3.10 floor in the affected lessons. Use Lesson 10 to compare tool schemas and Lesson 11 to compare handoff and approval behavior when changing that stack. [Foundry compatibility notes](https://pypi.org/project/agent-framework-foundry/)
 4. **Treat input and output formats as part of the lesson.** Lesson 12 stays within C2PA 0.39 because the reader API can change between minor releases. Compare image files, provenance readback, and the runbook output when upgrading. Lesson 18 uses Pillow 13 indirectly through ReportLab 5.1.3.
-5. **Validate each layer.** Inspect the lockfile diff, read the [demo checker](../verify-demos.ps1) to see which lessons have dry runs, then use a lesson runbook to compare the behavior of the Azure calls when you have a configured subscription. For publishable changes, commit the manifest, lockfile, and runbook edits for each coherent update together.
+5. **Validate each layer.** Inspect the lockfile diff, read the [demo checker](./verify-demos.ps1) to see which lessons have dry runs, then use a lesson runbook to compare the behavior of the Azure calls when you have a configured subscription. For publishable changes, commit the manifest, lockfile, and runbook edits for each coherent update together.
 
 The table covers direct Python lesson dependencies. It does not establish transitive dependency freshness or cover the standalone Node and Rust applications.

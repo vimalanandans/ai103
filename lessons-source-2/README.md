@@ -1,6 +1,6 @@
 # AI-103 companion episodes
 
-This index connects the 26 companion episodes to the maintained [18 lesson course](../../lessons/README.md). Use the lesson as the primary setup and validated demo. Use an episode as optional depth or a separate extension. Episode source guides and code remain together in this directory.
+This index connects the 26 companion episodes to the maintained [18 lesson course](../lessons/README.md). Use the lesson as the primary setup and validated demo. Use an episode as optional depth or a separate extension. Episode source guides and code remain together in this directory.
 
 ## Episode crosswalk
 
@@ -46,5 +46,5 @@ This index connects the 26 companion episodes to the maintained [18 lesson cours
 - `guides/` keeps all 26 original episode guides.
 - `code/` keeps all 26 original episode sample folders.
 - [`../lessons/`](../lessons/README.md) remains the objective mapped course.
-- [`../docs/source-comparison.md`](../docs/source-comparison.md) explains the source differences.
-- [`../docs/merge-strategy.md`](../docs/merge-strategy.md) records the non duplicating merge strategy.
+- [`./SOURCE-COMPARISON.md`](./SOURCE-COMPARISON.md) explains the source differences.
+- [`./MERGE-STRATEGY.md`](./MERGE-STRATEGY.md) records the non duplicating merge strategy.

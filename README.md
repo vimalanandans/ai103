@@ -76,7 +76,9 @@ particular lesson actually covers.
 
 ## 🚀 How to Use This Repo
 
-See the [learning and dependency review](./docs/learning-and-dependencies.md) for lesson exercises, relevant assistant skills, and SDK upgrade notes.
+See the [learning and dependency review](./LEARNING-AND-DEPENDENCIES.md) for lesson exercises, relevant assistant skills, and SDK upgrade notes.
+
+Supplied third-party study references are cataloged in [`study-sources/`](./study-sources/README.md), with review decisions linked from the practice content guide.
 
 Try [AI-103 Practice](./practice/README.md) for local interactive scenarios across all 18 lessons. It includes domain and lesson filters, weak-area review, keyboard shortcuts, and independent baseline, checkpoint, and retake forms. The local app also includes searchable [Study Mode](./practice/README.md#study-guide). For a complementary AI-103 study-notes organization, see [AI-103 Study Notes by Marco Grimaldi](https://marcogrimaldi29.com/ai-103-study-notes/).
 

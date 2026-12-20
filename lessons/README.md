@@ -9,7 +9,7 @@ lesson topic, e.g. `01-choose-foundry-services`).
 
 ## Optional companion source
 
-The [companion episode index](../lessons-source-2/README.md) maps all 26 episodes to these lessons and separates optional extension topics. See the [source comparison](../docs/source-comparison.md) and [merge strategy](../docs/merge-strategy.md) for consistency notes.
+The [companion episode index](../lessons-source-2/README.md) maps all 26 episodes to these lessons and separates optional extension topics. See the [source comparison](../lessons-source-2/SOURCE-COMPARISON.md) and [merge strategy](../lessons-source-2/MERGE-STRATEGY.md) for consistency notes.
 
 ## Lesson index
 

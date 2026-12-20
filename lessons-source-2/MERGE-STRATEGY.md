@@ -54,4 +54,4 @@ A new extension lesson is preferable when the example changes the architecture o
 
 ## Sources and validation
 
-See the [18 lesson index](../lessons/README.md), the [Source 2 episode guides](../lessons-source-2/guides), and the [initial comparison](source-comparison.md). This recommendation compares repository structure and topic coverage. It does not assert that every episode sample runs or that its service claims are current.
+See the [18 lesson index](../lessons/README.md), the [Source 2 episode guides](./guides), and the [initial comparison](./SOURCE-COMPARISON.md). This recommendation compares repository structure and topic coverage. It does not assert that every episode sample runs or that its service claims are current.
