@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A triage agent routes a claim to a specialist. What should a dependable handoff contain?",
       "choices": [
-        "Pass only required case context in a defined structure",
-        "Pass unrelated conversations to the specialist for additional context",
-        "Invoke the specialist without context from the incoming case",
-        "Include a secret credential in the specialist’s case context"
+        "Pass required case fields using an agreed structure",
+        "Pass only the upstream agent's suggested decision",
+        "Pass the full interaction history without a case ID",
+        "Pass the case ID and ask the specialist to infer the task"
       ],
       "answer": 0,
       "explanation": "A handoff contract gives the downstream agent the minimum required information.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A workflow asks for approval before sending a payment, and the approver rejects it. What should orchestration do?",
       "choices": [
-        "Stop the payment path and record the rejection",
-        "Send the payment with lower confidence",
-        "Treat the rejection as permission to retry indefinitely",
-        "Erase the approval record"
+        "Stop the payment branch and record the rejection",
+        "Retry the same approval until the approver accepts",
+        "Execute the payment and flag it for later review",
+        "Switch to automatic approval if the first approver declines"
       ],
       "answer": 0,
       "explanation": "The approval outcome must control the external action.",
@@ -43,29 +43,29 @@
       "family": "course-workflow-loop",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "Two specialists repeatedly hand the task back and forth. What guard helps the workflow terminate safely?",
+      "prompt": "Two specialists alternate requests for review. Each call returns successfully within its timeout, but the workflow never advances to a final decision. Which control prevents repeated handoffs while preserving valid collaboration?",
       "choices": [
-        "Use explicit transitions and a bounded step budget",
-        "Let handoffs continue without limit",
-        "Increase output length on each handoff",
-        "Remove all traces"
+        "Set explicit transitions and a step budget",
+        "Increase the context available for every handoff",
+        "Set per-call timeouts without a workflow limit",
+        "Retry each handoff using a different model"
       ],
       "answer": 0,
-      "explanation": "Bounded execution and state rules prevent unproductive cycles.",
-      "hint": "Define when the workflow must end.",
+      "explanation": "Define which state transitions are legal, cap total steps, and stop or escalate when the budget is exhausted. A per-call timeout does not bound a sequence of successful calls.",
+      "hint": "Distinguish the limit on one call from the limit on the entire workflow.",
       "misconception": "workflow-loop"
     },
     {
       "id": "l11-parallel-merge",
       "family": "course-parallel-merge",
-      "level": "applied",
+      "level": "challenge",
       "pool": "baseline",
       "prompt": "Two independent agents review a draft for legal and brand requirements. Both checks must finish before publication. Which structure fits?",
       "choices": [
-        "Run checks in parallel; publish only after both pass",
-        "Publish after the first finishes",
-        "Ask one to overwrite the other result",
-        "Run both checks after publication"
+        "Run both reviews and publish only after both pass",
+        "Run both reviews and publish after the first passes",
+        "Run one review and send the other result after publishing",
+        "Run both reviews and let one overwrite the other's verdict"
       ],
       "answer": 0,
       "explanation": "A join collects every required independent result before the side effect.",
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "A specialist receives a task but the overall workflow later loses it. What evidence helps find the failure?",
       "choices": [
-        "Trace the handoff and specialist execution under the same workflow ID",
-        "Count tools to infer where the workflow lost the specialist’s task handoff",
-        "Inspect unrelated UI settings",
-        "Count the number of available tools"
+        "Trace the handoff, specialist work, and return under one workflow ID",
+        "Inspect only the specialist's successful completion event",
+        "Compare total workflow latency across unrelated cases",
+        "Group specialist failures by model deployment without linking handoffs"
       ],
       "answer": 0,
       "explanation": "Correlated spans show where the workflow state stopped progressing.",
@@ -92,14 +92,14 @@
     {
       "id": "l11-approval-retry",
       "family": "course-approval-retry",
-      "level": "applied",
+      "level": "challenge",
       "pool": "retake-1",
-      "prompt": "After approval an external request times out. A retry could create the same external record twice. What design controls that outcome?",
+      "prompt": "A payment API call times out after approval. The provider may have committed the payment already. Which recovery design avoids a duplicate side effect?",
       "choices": [
-        "Use an idempotent action identifier or check already-applied state before retrying",
-        "Retry with a new identifier each time to avoid reusing a possibly completed action",
-        "Ask a second model to guess whether it ran",
-        "Remove the timeout"
+        "Reuse an idempotency key or confirm committed state before retrying",
+        "Generate a fresh action ID before retrying the approved request",
+        "Retry after a longer timeout without checking downstream state",
+        "Request approval again before retrying with a new action identifier"
       ],
       "answer": 0,
       "explanation": "An idempotent operation or explicit state check makes recovery safer.",
@@ -113,10 +113,10 @@
       "pool": "retake-2",
       "prompt": "A supervisor model is uncertain whether specialist review is mandatory. Which design guarantees the required review runs?",
       "choices": [
-        "Encode the review gate in workflow control flow",
-        "Hint in a prompt that review is appreciated",
-        "Use a larger supervisor model alone",
-        "Only look for a review word in the final response"
+        "Enforce specialist review in workflow control flow",
+        "Require the supervisor to mention review in its reasoning",
+        "Use a larger model to reduce review omissions",
+        "Check for a review label in the final generated reply"
       ],
       "answer": 0,
       "explanation": "A required gate is enforced by application logic rather than probabilistic routing.",

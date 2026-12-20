@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A support bot must detect unsafe content in user text. Which control addresses this at runtime?",
       "choices": [
-        "Apply content safety checks to each incoming user message",
-        "Raise the response token limit for each incoming request",
-        "Increase embedding dimensions for the indexed content",
-        "Disable monitoring after the policy is configured"
+        "Classify incoming text before processing it",
+        "Classify generated text before displaying it",
+        "Classify indexed documents during ingestion",
+        "Evaluate completed dialogues in an offline batch"
       ],
       "answer": 0,
       "explanation": "The filter evaluates incoming content against configured policy.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "An agent can prepare a refund above a costly threshold. What should happen before executing it?",
       "choices": [
-        "Require approval before the refund and log who approved it",
-        "Let the agent approve its own refund after checking policy",
-        "Record the final balance but omit the approval decision",
-        "Lower response randomness and treat it as authorization"
+        "Hold execution until an authorized approver signs off",
+        "Let the agent execute and request retrospective approval",
+        "Let the agent execute when the confidence threshold is met",
+        "Notify the approver and execute without waiting for a decision"
       ],
       "answer": 0,
       "explanation": "An approval gate enforces oversight on consequential actions.",
@@ -43,29 +43,29 @@
       "family": "course-underserved-eval",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A public-facing assistant passes general safety cases but fails for a dialect used by many customers. What improvement addresses measurement?",
+      "prompt": "An assistant meets its overall safety target. Support reports suggest that safe requests in a common dialect are blocked more often, but the current benchmark contains too few examples to tell. Which evaluation change would expose the problem?",
       "choices": [
-        "Add representative dialect cases and compare their results by group",
-        "Remove dialect cases and score only the general test population",
-        "Measure response speed without tracking dialect-specific safety results",
-        "Increase context length without changing the evaluation population"
+        "Add labeled dialect cases and report results by dialect",
+        "Add labeled dialect cases and report only one overall rate",
+        "Keep the current cases and report results by deployment",
+        "Collect dialect response times and report them by group"
       ],
       "answer": 0,
-      "explanation": "Representative evaluations surface behavior differences masked by aggregated results.",
-      "hint": "Look for evidence from the actual user population.",
+      "explanation": "Add labeled cases representative of the dialect and compare false positive rates by dialect. An overall rate can hide a subgroup difference even after more cases are added.",
+      "hint": "What must be labeled and reported to detect false positives for this group?",
       "misconception": "underserved-eval"
     },
     {
       "id": "l05-audit-refund",
       "family": "course-audit-refund",
-      "level": "applied",
+      "level": "challenge",
       "pool": "baseline",
       "prompt": "A compliance team must prove why a specific refund was executed. What evidence should it retain?",
       "choices": [
-        "Keep the approval decision and trace linked to the refund operation",
-        "Keep every generated token but omit the refund's action identifier",
-        "Record the model parameter count used for the refund response",
-        "Retain the daily refund total without individual operation records"
+        "Link the approver, decision, and trace to the specific refund",
+        "Link the original request and generated reply to the refund",
+        "Link the policy version and model deployment to the refund",
+        "Link the resulting balance and refund amount to the customer"
       ],
       "answer": 0,
       "explanation": "Trace correlation connects the decision, actor, and executed operation.",
@@ -75,17 +75,17 @@
     {
       "id": "l05-static-vs-eval",
       "family": "course-static-vs-eval",
-      "level": "applied",
+      "level": "challenge",
       "pool": "checkpoint",
-      "prompt": "A block policy stops disallowed input, but stakeholders want to know how often safe input is blocked. What additional step helps?",
+      "prompt": "A moderation threshold was tightened. The reported overall block rate fell because the incoming mix changed. Stakeholders want to know whether the new threshold rejects more safe text. Which comparison isolates that change?",
       "choices": [
-        "Evaluate labeled safe and blocked cases, then inspect false positives",
-        "Disable the policy and estimate its effect from user reports",
-        "Raise response randomness across requests and compare latency",
-        "Show a policy badge in the UI without testing its decisions"
+        "Run both thresholds on the same labeled safe inputs and compare false-positive rates",
+        "Run both thresholds on the same labeled unsafe inputs and compare true-positive rates",
+        "Compare before-and-after total block rates on the original live traffic",
+        "Compare moderation latency for the same labeled safe and unsafe inputs"
       ],
       "answer": 0,
-      "explanation": "Labeled evaluation cases reveal both failures to block and incorrect blocks.",
+      "explanation": "Hold the inputs fixed and use known-safe requests as the denominator. The overall block rate confounds the threshold with the traffic mix, and true positives measure unsafe requests.",
       "hint": "",
       "misconception": "static-vs-eval"
     },
@@ -96,10 +96,10 @@
       "pool": "retake-1",
       "prompt": "A weather assistant should read forecasts but never change customer records. What design best enforces that boundary?",
       "choices": [
-        "Allow forecast access and omit tools that can change customer records",
-        "Expose every tool and ask the agent to avoid customer updates",
-        "Hide the customer tool in the UI but leave it callable by the agent",
-        "Increase response randomness while retaining the same tool access"
+        "Register only tools allowed to read forecast data",
+        "Register all tools and restrict writes through the prompt",
+        "Register the write tool but hide it from the user interface",
+        "Register all tools and audit writes after execution"
       ],
       "answer": 0,
       "explanation": "Tool allowlists restrict what the agent is capable of calling.",
@@ -113,10 +113,10 @@
       "pool": "retake-2",
       "prompt": "A risk classifier flags ambiguous high-impact cases. How can the workflow use that flag responsibly?",
       "choices": [
-        "Send ambiguous high-impact cases to review and record the decision",
-        "Treat each classifier flag as conclusive evidence of risk",
-        "Ignore classifier flags whenever the request volume increases",
-        "Return the classifier flag as the answer for every task"
+        "Pause flagged high-impact cases for documented human review",
+        "Execute flagged cases and log them for later review",
+        "Automatically deny every flagged case without review",
+        "Reclassify flagged cases until the model accepts one result"
       ],
       "answer": 0,
       "explanation": "Escalation creates an explicit oversight path for uncertain consequential cases.",

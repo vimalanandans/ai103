@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A user speaks a request and expects a spoken answer. Which sequence fits a text-based reasoning stage?",
       "choices": [
-        "Speech to text, reasoning, then text to speech",
-        "Text to speech before audio input arrives",
-        "Image generation followed by OCR",
-        "Translate an image filename into an audio label"
+        "Recognize speech, reason over text, then synthesize the reply",
+        "Recognize speech, synthesize the transcript, then return it",
+        "Translate the transcript, then synthesize it without reasoning",
+        "Recognize speech and display the text reply without synthesis"
       ],
       "answer": 0,
       "explanation": "The workflow converts speech into text for reasoning and then synthesizes the response.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "Recognition regularly mishears specialized product names. What evidence should drive improvement?",
       "choices": [
-        "Evaluate representative recordings and assess speech customization options",
-        "Increase the text model's output length",
-        "Remove product names from tests so the remaining speech vocabulary is easier",
-        "Remove every domain term from tests"
+        "Test representative audio against reference transcripts with domain terms",
+        "Test a cleaner set after removing frequently misrecognized terms",
+        "Test a new voice using the terms in synthesized output",
+        "Test general word accuracy without tracking domain terms"
       ],
       "answer": 0,
       "explanation": "Representative recordings expose recurring recognition errors and measure improvement.",
@@ -43,16 +43,16 @@
       "family": "course-speech-translation",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "An operator speaks Spanish and a colleague needs a live English rendition. Which capability fits?",
+      "prompt": "An operator speaks Spanish and a colleague needs live written English. The Spanish audio must stay available as the original recording. Which path produces the new output without replacing the recording?",
       "choices": [
-        "Translate live speech into the requested target language",
-        "Synthesize Spanish speech without translating into the colleague’s language",
-        "Label conversation images instead of translating speech",
-        "Expand the search index rather than process live spoken language"
+        "Translate speech into live English text and retain the source audio",
+        "Recognize Spanish into live Spanish text and retain the source audio",
+        "Translate the final transcript into English after the session and retain the audio",
+        "Synthesize Spanish from live captions and retain the source audio"
       ],
       "answer": 0,
-      "explanation": "Speech translation takes audio and produces a target-language result.",
-      "hint": "Identify both the source modality and target language.",
+      "explanation": "Live speech translation supplies the requested English captions during the session. Translation after the session can preserve the audio but misses the real-time requirement.",
+      "hint": "Identify both the requested target language and the required output modality.",
       "misconception": "speech-translation"
     },
     {
@@ -62,10 +62,10 @@
       "pool": "baseline",
       "prompt": "A workshop must read a generated text response aloud. Which stage produces the audio?",
       "choices": [
-        "Text to speech",
-        "OCR",
-        "Speech to text",
-        "Vector embedding"
+        "Speech synthesis",
+        "Speech recognition",
+        "Speaker diarization",
+        "Sentence language detection"
       ],
       "answer": 0,
       "explanation": "Text to speech synthesizes audio from text.",
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "A use case needs analysis of tone from the audio signal, not just the words. What capability should be evaluated?",
       "choices": [
-        "A model or service that accepts the audio and supports the required analysis",
-        "A text-only model given a filename",
-        "Matching lengths of transcripts",
-        "Use a text-only model and transcript metadata to infer tone from a recording"
+        "Analyze a model input that includes the waveform or audio",
+        "Analyze a transcript alone with punctuation",
+        "Analyze recognized words with speaker labels only",
+        "Analyze a summary generated from the transcript alone"
       ],
       "answer": 0,
       "explanation": "A transcript can omit acoustic information. The solution needs access to the signal.",
@@ -92,14 +92,14 @@
     {
       "id": "l16-mixed-accent",
       "family": "course-mixed-accent",
-      "level": "foundation",
+      "level": "applied",
       "pool": "retake-1",
       "prompt": "Speech-to-text accuracy drops for several speakers. Which measure best identifies the issue?",
       "choices": [
-        "Compare recognition errors across labeled speaker groups",
-        "Count the number of voices available for synthesis",
-        "Compare video frame rates",
-        "Choose a quieter UI theme"
+        "Compare word error rates across labeled accent groups",
+        "Compare the pooled word error rate across all speakers",
+        "Compare average audio duration across accent groups",
+        "Compare transcription latency across accent groups"
       ],
       "answer": 0,
       "explanation": "Labeled recordings support error analysis by actual conditions.",
@@ -113,10 +113,10 @@
       "pool": "retake-2",
       "prompt": "An app produces translated text and must speak it naturally in the target language. What should the final stage select?",
       "choices": [
-        "Select a target-language text-to-speech voice",
-        "The original audio codec as the language",
-        "The source speaker's IP region",
-        "An Azure AI Search query mode"
+        "Choose a voice that supports the translated text's locale",
+        "Choose the source speaker's locale for the voice",
+        "Choose the transcription model's input locale for playback",
+        "Choose the locale used by the original audio recorder"
       ],
       "answer": 0,
       "explanation": "A suitable locale and voice help the synthesized target-language text sound correct.",
@@ -130,10 +130,10 @@
       "pool": "retake-1",
       "prompt": "A recorder captures speech correctly but uses a text-generation endpoint to request transcription. What should the app change?",
       "choices": [
-        "Send audio to a supported speech recognition or audio transcription endpoint",
-        "Increase text output tokens only",
-        "Use Translator on raw audio without an audio-capable interface",
-        "Run OCR on the recording file name"
+        "Submit audio to a supported transcription endpoint",
+        "Submit the audio filename to the text completion endpoint",
+        "Submit the audio codec name as a text prompt",
+        "Send the recording to a speech synthesis endpoint"
       ],
       "answer": 0,
       "explanation": "Recognition requires a service or model configured to consume the audio input.",
@@ -147,10 +147,10 @@
       "pool": "retake-2",
       "prompt": "A call recording contains long pauses and distinct turns. The transcripts need useful segments for review. What should the team evaluate?",
       "choices": [
-        "Speech recognition with suitable segmentation and time alignment on annotated calls",
-        "Text-to-speech voice pitch only",
-        "Tune TTS voice pitch to make long pauses and speaker turns easier to review",
-        "The color of the transcript viewer"
+        "Evaluate timestamps and turn boundaries on annotated calls",
+        "Evaluate word error rate alone on complete transcripts",
+        "Evaluate speaker counts without comparing segment boundaries",
+        "Evaluate voice quality when reading transcripts aloud"
       ],
       "answer": 0,
       "explanation": "Segmentation and timestamps align recognized turns with the source audio.",

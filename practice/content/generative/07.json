@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "Calls became slow after adding a second model stage. What identifies the stage that accounts for the extra time?",
       "choices": [
-        "Compare per-stage trace timings on representative requests",
-        "Raise output temperature to reduce latency on complex requests",
-        "Check only final context length, not individual stage durations",
-        "Replace both deployments without measuring latency improvement"
+        "Compare retrieval and model spans on the same request path",
+        "Compare end-to-end p95 latency across both releases",
+        "Compare input and output token counts by deployment",
+        "Compare request throughput and error rates at peak load"
       ],
       "answer": 0,
       "explanation": "Stage spans isolate latency across the application flow.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "The app produces verbose reports beyond a strict cost budget. What controlled change should be evaluated?",
       "choices": [
-        "Constrain response length and tune the output token limit on a fixed test set",
-        "Disable all evaluation",
-        "Increase input size on every call",
-        "Disable evaluation to avoid test-time costs on all response requests"
+        "Test shorter instructions and a lower output token limit on fixed cases",
+        "Test fewer retrieved passages and retain the existing output settings",
+        "Test faster streaming and retain the existing output settings",
+        "Test a higher output limit with the same instructions on fixed cases"
       ],
       "answer": 0,
       "explanation": "Output limits and prompts affect tokens, but quality must still pass evaluation.",
@@ -45,10 +45,10 @@
       "pool": "practice",
       "prompt": "Ninety percent of requests follow deterministic rules, while ambiguous cases need model interpretation. What architecture fits?",
       "choices": [
-        "Apply rules first; send ambiguous cases to the model",
-        "Use a model for all cases and discard rules",
-        "Reject every ambiguous case automatically",
-        "Run unrelated prompts until one agrees"
+        "Apply rules first and route unresolved cases to the model",
+        "Call the model first and apply rules only after a timeout",
+        "Apply rules and send every case to the model for confirmation",
+        "Call the model for ambiguous cases and skip all other requests"
       ],
       "answer": 0,
       "explanation": "A hybrid flow reserves flexible reasoning for cases that need it.",
@@ -58,14 +58,14 @@
     {
       "id": "l07-repeated-prompts",
       "family": "course-repeated-prompts",
-      "level": "foundation",
+      "level": "applied",
       "pool": "baseline",
       "prompt": "The team compares two prompts. Which approach makes a reduction in hallucinations credible?",
       "choices": [
-        "Use the same labeled cases and evidence with both prompts",
-        "Compare unrelated example sets",
-        "Evaluate only the faster prompt",
-        "Score each prompt only on the case that inspired it"
+        "Run both prompts on the same cases with the same evidence",
+        "Run each prompt on a separate set of comparable cases",
+        "Run both prompts on the same cases with changed source evidence",
+        "Run both prompts on the same cases and compare readability"
       ],
       "answer": 0,
       "explanation": "A fixed evaluation set limits confounding from task selection.",
@@ -75,14 +75,14 @@
     {
       "id": "l07-reflection-cost",
       "family": "course-reflection-cost",
-      "level": "foundation",
+      "level": "challenge",
       "pool": "checkpoint",
-      "prompt": "A self-critique pass improves some answers but doubles latency. What determines whether to keep it?",
+      "prompt": "A self-critique pass improves some high-risk answers but doubles latency, and routine requests have a strict response-time budget. What evidence and rollout policy best preserve the benefit without imposing the cost on every request?",
       "choices": [
-        "Compare the quality gain and cost by scenario and apply it selectively",
-        "Require self-critique for every request regardless of evidence",
-        "Remove observability to save time",
-        "Assume longer responses are more accurate"
+        "Measure quality and latency by scenario and enable selectively",
+        "Measure overall latency and use a single policy for all scenarios",
+        "Measure answer length and enable when responses get longer",
+        "Measure quality only on improved cases and enable across traffic"
       ],
       "answer": 0,
       "explanation": "Evaluate trade-offs with real examples and measured performance.",
@@ -92,14 +92,14 @@
     {
       "id": "l07-token-spike",
       "family": "course-token-spike",
-      "level": "foundation",
+      "level": "applied",
       "pool": "retake-1",
       "prompt": "Total latency and cost rose after adding more retrieved passages. Which telemetry helps test the suspected cause?",
       "choices": [
-        "Correlate input tokens with model-stage time by request",
-        "Count indexed fields before comparing tokens sent per request",
-        "Compare browser viewport and display scale as a measure of model input",
-        "Track weekly Git commits to explain increased model-stage time"
+        "Correlate input tokens with model-stage time per request",
+        "Correlate output tokens with indexer duration per document",
+        "Correlate search latency with total request count by day",
+        "Correlate input tokens with client rendering time per request"
       ],
       "answer": 0,
       "explanation": "Correlation between larger inputs and the model span helps distinguish prompt cost from other stages.",
@@ -109,14 +109,14 @@
     {
       "id": "l07-retry-bound",
       "family": "course-retry-bound",
-      "level": "foundation",
+      "level": "applied",
       "pool": "retake-2",
       "prompt": "A workflow handles temporary model failures and must avoid runaway costs. Which strategy fits?",
       "choices": [
-        "Limit retries; distinguish transient from invalid requests",
-        "Retry every error forever",
-        "Send all requests to three models regardless of need",
-        "Suppress errors and assume success"
+        "Cap retries and retry only transient failures",
+        "Cap retries and retry invalid requests without correcting them",
+        "Retry transient errors without a limit and cache the failures",
+        "Retry each failure on all available deployments in parallel"
       ],
       "answer": 0,
       "explanation": "A bounded retry policy improves recovery while limiting repeated work.",
@@ -126,14 +126,14 @@
     {
       "id": "l07-route-fallback",
       "family": "course-route-fallback",
-      "level": "foundation",
+      "level": "challenge",
       "pool": "retake-1",
-      "prompt": "A low-cost model handles straightforward classification but fails on complex tickets. Which fallback is measurable?",
+      "prompt": "A cheap model passes routine cases but fails on ambiguous tickets. The team has a reliable signal for uncertain cases and must meet both quality and cost targets. How should it evaluate a fallback?",
       "choices": [
-        "Escalate defined uncertain cases and compare quality and cost on a fixed test set",
-        "Escalate every case without tracking costs",
-        "Discard hard cases from evaluation",
-        "Send every ticket to a larger model without measuring cost or accuracy"
+        "Define when to escalate and measure quality and cost on fixed cases",
+        "Escalate all cases and use only average quality to judge the result",
+        "Escalate only known hard test cases and omit them from cost estimates",
+        "Send uncertain cases to the larger model and compare response length"
       ],
       "answer": 0,
       "explanation": "Explicit escalation criteria and comparable tests establish the trade-off.",
@@ -143,17 +143,17 @@
     {
       "id": "l07-cache-scope",
       "family": "course-cache-scope",
-      "level": "applied",
+      "level": "challenge",
       "pool": "retake-2",
       "prompt": "A team wants to cache generated help answers to cut cost. Which cache design protects correctness for changing policy and different entitlements?",
       "choices": [
-        "Key cache entries by evidence revision and access scope",
-        "Cache only by the first word of each request",
-        "Reuse every answer across tenants",
-        "Cache all answers forever"
+        "Key by normalized question, evidence revision, and access scope",
+        "Key by normalized question and evidence revision only",
+        "Key by normalized question and access scope only",
+        "Key by normalized question and deployment name only"
       ],
       "answer": 0,
-      "explanation": "A cached result must remain valid for the evidence version and the current caller.",
+      "explanation": "Include the normalized question, evidence revision, and caller access scope in the cache identity. Otherwise an answer can be reused for a different question, a superseded source, or someone without access.",
       "hint": "",
       "misconception": "cache-scope"
     }

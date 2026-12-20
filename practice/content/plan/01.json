@@ -12,9 +12,9 @@
       "prompt": "A warranty assistant must inspect photos of damaged appliances and explain what it sees. Which model capability belongs on the shortlist?",
       "choices": [
         "Image input with text output",
-        "Text embeddings only",
-        "Speech synthesis",
-        "Text-only generation"
+        "Text input with image output",
+        "Image input with vector output",
+        "Text input with vector output"
       ],
       "answer": 0,
       "explanation": "The model needs visual input and textual reasoning.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A high-volume ticket router has four known labels and a strict cost target. What is the first model-selection experiment?",
       "choices": [
-        "Benchmark a small model on labeled tickets",
-        "Deploy the largest model immediately",
-        "Replace classification with embeddings of random examples",
-        "Raise generation temperature and measure no labels"
+        "Test a small model on labeled tickets",
+        "Benchmark a large model on unlabeled tickets",
+        "Compare costs using published token prices alone",
+        "Compare models using average response length"
       ],
       "answer": 0,
       "explanation": "A smaller model may meet explicit quality and cost targets for a bounded task.",
@@ -43,16 +43,16 @@
       "family": "course-live-weather",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A dispatch assistant must answer how road conditions changed in the last hour. How can it obtain the current data?",
+      "prompt": "A dispatch assistant must report how road conditions changed in the last hour. Its index refreshes nightly, and the road feed returns a timestamp. Dispatch policy forbids advice if the feed is more than 15 minutes old. Which design meets both requirements?",
       "choices": [
-        "Invoke an approved live data tool",
-        "Ask the model to remember after fine-tuning",
-        "Summarize static onboarding documents only",
-        "Increase the model context limit"
+        "Query the approved road feed and withhold advice if its data exceeds 15 minutes",
+        "Query the nightly index and use the upload time to assess road data freshness",
+        "Query the road feed and infer the change if a reading is older than 15 minutes",
+        "Use the newest cached road bulletin whenever the live request times out"
       ],
       "answer": 0,
-      "explanation": "Time-sensitive facts need a current source that the agent can query.",
-      "hint": "Consider how fresh the information must be.",
+      "explanation": "The live tool supplies fresh evidence, while validating the source timestamp enforces the policy. A recent index upload or request time does not guarantee recent observations.",
+      "hint": "Separate the source's update time from the application's request time.",
       "misconception": "live-weather"
     },
     {
@@ -63,9 +63,9 @@
       "prompt": "A team needs a searchable index of product manuals for an assistant. Which service belongs in the retrieval layer?",
       "choices": [
         "Azure AI Search",
-        "Azure AI Speech",
-        "Azure Translator",
-        "An image generation model"
+        "Azure AI Language",
+        "Azure Document Intelligence",
+        "Azure Content Understanding"
       ],
       "answer": 0,
       "explanation": "Azure AI Search indexes content and supports keyword and vector retrieval.",
@@ -75,14 +75,14 @@
     {
       "id": "l01-model-evidence",
       "family": "course-model-evidence",
-      "level": "foundation",
+      "level": "applied",
       "pool": "checkpoint",
       "prompt": "A model bake-off must choose between two deployments for a document assistant. Which comparison supports that decision?",
       "choices": [
-        "Compare the same requests on quality, latency, and cost",
-        "Ask one model questions from a simpler dataset",
-        "Select whichever model has more parameters",
-        "Compare response lengths instead of correctness"
+        "Run both deployments on a shared workload and measure quality, time, and cost",
+        "Run each deployment on its native examples and compare quality, time, and cost",
+        "Run both deployments on a shared workload and compare response length and throughput",
+        "Run both deployments on a shared workload and compare capacity and deployment cost"
       ],
       "answer": 0,
       "explanation": "A controlled benchmark measures trade-offs on the intended workload.",
@@ -96,10 +96,10 @@
       "pool": "retake-1",
       "prompt": "A help-desk agent should remember the current ticket identifier over a multi-turn conversation. Where should that value live?",
       "choices": [
-        "Conversation state scoped to that ticket interaction",
-        "The public search index",
-        "A model's pretrained weights",
-        "An unrelated user's conversation history"
+        "State keyed to the current conversation",
+        "A user preference shared across tickets",
+        "A cache keyed by the ticket category",
+        "The shared index of help articles"
       ],
       "answer": 0,
       "explanation": "Conversation state preserves task context within the proper boundary.",
@@ -113,10 +113,10 @@
       "pool": "retake-2",
       "prompt": "The assistant can read product descriptions but needs the current number of units on a shelf. Which design supplies that fact?",
       "choices": [
-        "Call an authorized inventory API and use its response",
-        "Use a larger foundation model",
-        "Replace the manuals with embeddings",
-        "Ask the model for a confident estimate"
+        "Query live inventory through a read API",
+        "Search the nightly inventory export",
+        "Retrieve the most recent sales forecast",
+        "Read the product catalog's capacity field"
       ],
       "answer": 0,
       "explanation": "Current inventory belongs to the source system and can be fetched through a tool.",

@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "Requests succeed normally but exceed model limits during minute-long bursts. What is the most useful first action?",
       "choices": [
-        "Check rate limits; retry with bounded backoff",
-        "Retry every request instantly without limit",
-        "Change the search analyzer",
-        "Increase temperature"
+        "Check the quota window and use bounded backoff",
+        "Increase the client timeout and keep the same retry schedule",
+        "Raise parallelism and retry failed calls immediately",
+        "Reduce the response timeout and preserve the same request rate"
       ],
       "answer": 0,
       "explanation": "Identify the limiting window and avoid amplifying a burst with retries.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "Monthly cost rises while request count stays flat. Which measurement should the owner compare first?",
       "choices": [
-        "Compare token use per request and deployment",
-        "The browser version used for requests",
-        "The number of search index fields only",
-        "The application logo size"
+        "Compare tokens per request by deployment",
+        "Compare request counts by application instance",
+        "Compare p95 response times by deployment",
+        "Compare rated maximum throughput by deployment"
       ],
       "answer": 0,
       "explanation": "Larger prompts or completions can raise token cost with stable request volume.",
@@ -43,32 +43,32 @@
       "family": "course-ingest-gap",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A batch marks ingestion successful, but questions about recently uploaded content fail. Which comparison isolates ingestion health?",
+      "prompt": "An indexer reports success for a batch. Direct document-key lookups find the older records but two newly uploaded files are absent even before ranking. What comparison best isolates the failure?",
       "choices": [
-        "Check recent indexer warnings and whether expected records exist in the index",
-        "Tune model temperature before inspecting the uploaded records in search results",
-        "Count application sessions",
-        "Check the app's welcome message"
+        "Check per-document indexer warnings and verify the expected indexed records",
+        "Check the indexer's final status and compare aggregate request throughput",
+        "Compare reranked results for known older documents and recent ones",
+        "Compare deployment error counts and response times after the upload"
       ],
       "answer": 0,
-      "explanation": "Per-document ingestion results and indexed content expose gaps hidden by an overall status.",
-      "hint": "Trace a missing source into searchable records.",
+      "explanation": "Compare the two expected keys with per-document outcomes and actual index entries. Reranking cannot fix missing documents.",
+      "hint": "Find the first stage where the two document keys disappear.",
       "misconception": "ingest-gap"
     },
     {
       "id": "l03-p95-drift",
       "family": "course-p95-drift",
-      "level": "challenge",
+      "level": "applied",
       "pool": "baseline",
-      "prompt": "Average latency is unchanged but users report occasional very slow answers. What metric shows whether the slow tail grew?",
+      "prompt": "Average request time is unchanged, but reports suggest the slowest 5% of requests got worse. Which metric tests whether the latency threshold for that tail shifted?",
       "choices": [
-        "Compare p95 latency over equivalent windows",
-        "Count only successful deploys",
-        "Compare median response length",
-        "Read one recent request timestamp"
+        "Compare p95 request latency",
+        "Compare median request latency",
+        "Compare p95 response token count",
+        "Compare average request latency"
       ],
       "answer": 0,
-      "explanation": "A tail percentile makes slow requests visible when averages hide them.",
+      "explanation": "The 95th percentile is the latency threshold at or below which about 95% of observed requests fall. Compare it over equivalent workloads. A median or average can hide a change near the slow tail.",
       "hint": "",
       "misconception": "p95-drift"
     },
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "A new release produces more unsupported answers. Which test measures the suspected regression directly?",
       "choices": [
-        "Run fixed queries and compare answers with retrieved evidence",
-        "Compare only total token limits",
-        "Count new app instances",
-        "Check whether tracing is enabled without inspecting results"
+        "Run fixed queries and compare claims with their retrieved evidence",
+        "Run fixed queries and compare how often answers cite a source",
+        "Run fixed queries and compare answers for sentence fluency",
+        "Run fixed queries and compare document retrieval latency"
       ],
       "answer": 0,
       "explanation": "A grounding evaluation checks whether claims follow from evidence.",
@@ -96,10 +96,10 @@
       "pool": "retake-1",
       "prompt": "A workload hits HTTP 429. It is unclear whether request volume or token volume is binding. What should an operator correlate?",
       "choices": [
-        "Request rate, token rate, and throttled responses by deployment and time window",
-        "File sizes and browser screen widths",
-        "Total storage capacity and theme",
-        "Correlate file sizes and browser widths with throttled responses by deployment"
+        "Correlate request rate and token rate with throttles per deployment",
+        "Correlate average latency and output length with throttles per deployment",
+        "Correlate request rate and token rate across all days and deployments",
+        "Correlate request and token counts with monthly billing totals"
       ],
       "answer": 0,
       "explanation": "Correlating rate signals with throttling helps identify the binding limit.",
@@ -111,15 +111,15 @@
       "family": "course-index-relevance",
       "level": "challenge",
       "pool": "retake-2",
-      "prompt": "A replacement index returns more results but the useful document rarely appears in the first three. Which measure addresses the problem?",
+      "prompt": "A replacement index retrieves more candidates, but only three reach the model. Analysts say relevant passages fell below the cutoff for exact-ID queries while paraphrased queries still work. Which comparison can verify that regression?",
       "choices": [
-        "Measure relevance at the context cutoff on a fixed set",
-        "Count all indexed documents, whether or not they reach model context",
-        "Raise generated token limits to improve search result relevance",
-        "Count portal users to estimate the usefulness of top-ranked matches"
+        "Compare relevant results in the top three by query type on matched cases",
+        "Compare all retrieved results across query types on matched cases",
+        "Compare the overall semantic score before and after the index change",
+        "Compare average response latency at a fixed three-passage cutoff"
       ],
       "answer": 0,
-      "explanation": "Ranking quality at the top of the list affects the evidence available to the app.",
+      "explanation": "Evaluate relevance at the actual context cutoff and report exact-ID and paraphrase queries separately. Aggregate or full-list measures can hide a drop in the evidence the model receives.",
       "hint": "",
       "misconception": "index-relevance"
     }

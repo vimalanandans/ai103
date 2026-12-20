@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A Python app must connect to one Foundry project and use its model deployment. What configuration identifies both?",
       "choices": [
-        "Project endpoint and configured deployment name",
-        "Subscription display name and a prompt title",
-        "Search index name and audio codec",
-        "Tenant display name and a model's release date"
+        "Project endpoint and deployment name",
+        "Project name and catalog model name",
+        "Resource group name and deployment region",
+        "Tenant endpoint and application client ID"
       ],
       "answer": 0,
       "explanation": "The project endpoint selects the project and the deployment name selects the hosted model.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A developer used the portal dashboard URL as an SDK endpoint. Requests never reach inference. What should change?",
       "choices": [
-        "Use the project's documented API endpoint",
-        "Add a fragment to the portal URL",
-        "Increase the client timeout first",
-        "Use the source repository URL"
+        "Use the documented project API endpoint",
+        "Use the portal URL with the project name appended",
+        "Use the sign-in endpoint for the project's tenant",
+        "Use the management endpoint for the subscription"
       ],
       "answer": 0,
       "explanation": "The dashboard URL is for people, while the SDK must address the service API.",
@@ -43,29 +43,29 @@
       "family": "course-typed-response",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A downstream program expects JSON with required fields from a model call. How should it handle the output?",
+      "prompt": "A model returns HTTP 200 with well-formed JSON, but an order ID is missing in some cases. A downstream service requires the ID, and a made-up value could change the wrong record. Which policy keeps the handoff safe?",
       "choices": [
-        "Request the expected structure and validate it before use",
-        "Parse a few successful outputs and trust future responses",
-        "Accept any prose when HTTP status is 200",
-        "Convert each response to an image"
+        "Request structured output and validate required fields",
+        "Request JSON in the prompt and accept any valid object",
+        "Request structured output and trust every HTTP 200 response",
+        "Parse sample outputs and infer fields at runtime"
       ],
       "answer": 0,
-      "explanation": "A successful request does not prove its content meets the application's contract.",
-      "hint": "Check the returned data independently of HTTP success.",
+      "explanation": "Request the appropriate structure, validate the required fields and values, and reject or recover explicitly on failure. Syntax and HTTP success validate different things.",
+      "hint": "Compare JSON syntax with the downstream data contract.",
       "misconception": "typed-response"
     },
     {
       "id": "l06-deploy-name",
       "family": "course-deploy-name",
-      "level": "challenge",
+      "level": "foundation",
       "pool": "baseline",
       "prompt": "An app authenticates correctly but asks for a catalog model name where it expects a local deployment alias. What should the engineer provide?",
       "choices": [
-        "The deployment name configured in that environment",
-        "The Azure tenant name",
-        "The project creator's account",
-        "An arbitrary friendly name used in the UI"
+        "The deployment alias configured in that environment",
+        "The registered catalog model ID and version",
+        "The project name and environment label",
+        "The underlying resource name and region"
       ],
       "answer": 0,
       "explanation": "Inference routing needs the name of the provisioned deployment.",
@@ -75,14 +75,14 @@
     {
       "id": "l06-adapter-boundary",
       "family": "course-adapter-boundary",
-      "level": "challenge",
+      "level": "applied",
       "pool": "checkpoint",
       "prompt": "A program uses separate deployments for text-only and image understanding requests. Where should capability selection occur?",
       "choices": [
-        "Route by input capability before model invocation",
-        "Choose input capability after the model response has appeared",
-        "Read the browser cache to select the right deployment capability",
-        "Set the Git branch name to the image-processing deployment"
+        "Route by modality before invoking the deployment",
+        "Route by prior response length before invocation",
+        "Use the text deployment and ask it to infer image content",
+        "Use the image deployment only after validating a text result"
       ],
       "answer": 0,
       "explanation": "Route based on required input capabilities before choosing the deployment.",
@@ -92,14 +92,14 @@
     {
       "id": "l06-auth-smoke",
       "family": "course-auth-smoke",
-      "level": "challenge",
+      "level": "applied",
       "pool": "retake-1",
       "prompt": "The same script must work from a developer shell and a deployed workload. What should smoke tests exercise?",
       "choices": [
-        "Test the configured endpoint and deployment with each identity",
-        "Always use the developer administrator identity",
-        "Call whichever endpoint resolves fastest",
-        "Omit authentication and check the version number"
+        "Call the configured deployment as each intended runtime identity",
+        "Call both deployments using the developer's credential",
+        "Validate token acquisition without invoking either deployment",
+        "List the deployments using the provisioning identity"
       ],
       "answer": 0,
       "explanation": "Exercise the normal runtime credentials and routing for each environment.",
@@ -109,14 +109,14 @@
     {
       "id": "l06-streaming-output",
       "family": "course-streaming-output",
-      "level": "challenge",
+      "level": "foundation",
       "pool": "retake-2",
       "prompt": "A user-facing app wants to display model text as it arrives. What does streaming change?",
       "choices": [
-        "It can reduce time to first visible output",
-        "It guarantees factual accuracy",
-        "It replaces the need for deployment access",
-        "It prevents long outputs"
+        "First output can arrive before generation ends",
+        "First output is delayed until the full response passes validation",
+        "The service always finishes generating the complete answer sooner",
+        "The complete output is delivered in one response chunk"
       ],
       "answer": 0,
       "explanation": "Streaming changes delivery timing. The app still handles correctness and failures.",
@@ -128,15 +128,15 @@
       "family": "course-schema-failure",
       "level": "challenge",
       "pool": "baseline",
-      "prompt": "An app receives a successful model response with a missing case ID, but the downstream system requires it. What should the app do?",
+      "prompt": "A model returns HTTP 200 and valid JSON after a case lookup. The required case ID is missing, and the trace ID identifies the request rather than the case. The next service changes the case status. Which handoff policy is safe?",
       "choices": [
-        "Reject or route invalid output for explicit recovery",
-        "Generate a random case ID and continue",
-        "Assume the ID is in a hidden field",
-        "Treat HTTP success as proof of valid data"
+        "Validate the JSON contract and recover the case ID from an authorized source before handoff",
+        "Accept valid JSON and let the status service infer the ID from the request trace",
+        "Retry the status update with the same payload when the service rejects it",
+        "Use a case ID from a prior request if both requests came from the same customer"
       ],
       "answer": 0,
-      "explanation": "Validate required values before handing off an operation.",
+      "explanation": "Transport success and valid syntax do not establish that a required case ID is present and correct. Recover it through an authorized lookup or stop before the status change.",
       "hint": "",
       "misconception": "schema-failure"
     },
@@ -145,12 +145,12 @@
       "family": "course-client-errors",
       "level": "challenge",
       "pool": "checkpoint",
-      "prompt": "An integration retries model requests after both a short network timeout and an invalid deployment name. Which policy handles these failures well?",
+      "prompt": "The integration hits occasional network timeouts and persistent invalid-deployment errors. The team wants automatic recovery from temporary failures without retrying configuration mistakes. Which policy fits?",
       "choices": [
-        "Bound retries for transient failures and surface persistent configuration errors",
-        "Retry both forever",
-        "Ignore both errors and show success",
-        "Retry every failure until it succeeds, including an invalid deployment name"
+        "Retry transient timeouts within a limit and surface configuration errors",
+        "Retry both failures within one shared limit and report the last error",
+        "Fail timeouts immediately and retry invalid deployment names",
+        "Retry timeouts until successful and report invalid deployment names"
       ],
       "answer": 0,
       "explanation": "Retry decisions should reflect whether the failure can recover.",

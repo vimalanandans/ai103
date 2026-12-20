@@ -12,7 +12,7 @@ This directory holds the current 18-lesson course bank. [catalog.json](catalog.j
 | Implement text analysis solutions | 3 | 15% | 10–15% |
 | Implement information extraction solutions | 2 | 10% | 10–15% |
 
-All four forms contain at least one question per lesson. These are local practice forms with authored difficulty labels. Compare results as study evidence. Microsoft uses a scaled certification score. See the [AI-103 objective domain](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103) and [exam scoring](https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports).
+Each form contains six foundation, eight applied, and six challenge items and covers all 18 lessons. See the [assessment review](ASSESSMENT-REVIEW.md) for the level rubric, source checks, and editorial audit. These are local practice forms with authored difficulty labels. Compare results as study evidence. Microsoft uses a scaled certification score. See the [AI-103 objective domain](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103) and [exam scoring](https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports).
 
 ## Lesson index
 

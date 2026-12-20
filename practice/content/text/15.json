@@ -11,13 +11,13 @@
       "pool": "practice",
       "prompt": "A help desk wants to flag strongly negative support messages. Which capability should it evaluate?",
       "choices": [
-        "Evaluate sentiment on representative support tickets",
-        "Convert each support ticket to audio before assessing sentiment",
-        "Caption attached images to infer the written message’s tone",
-        "Segment attached video clips before scoring ticket sentiment"
+        "Measure negative sentiment in message text",
+        "Detect the message category and route by topic",
+        "Extract product names and route by entity",
+        "Detect the language and route by locale"
       ],
       "answer": 0,
-      "explanation": "Sentiment analysis estimates the tone of written messages.",
+      "explanation": "The routing signal is negative tone in the message. Topic, named entities, and language may help route other cases, but do not determine sentiment.",
       "hint": "What attribute must be derived from text?",
       "misconception": "sentiment-routing"
     },
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A contract checklist requires party names and dates in a JSON object. What design fits?",
       "choices": [
-        "Specify fields and validate; handle missing values",
-        "Use unrestricted prose and guess its structure",
-        "Infer dates from file size",
-        "Use a speech voice that pronounces dates"
+        "Define required fields and validate missing values",
+        "Request prose and have the consumer parse it",
+        "Accept any JSON object that can be decoded",
+        "Use the template's default dates for empty fields"
       ],
       "answer": 0,
       "explanation": "A structured extraction contract makes output usable in code and exposes missing fields.",
@@ -43,29 +43,29 @@
       "family": "course-translate-domain",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A help article must be translated while preserving approved terminology. What is a useful test?",
+      "prompt": "A team must choose between two translations of support articles. Both are fluent, but several product terms must retain approved meanings in warnings. Which evaluation would catch a dangerous change in meaning?",
       "choices": [
-        "Compare outputs on real examples with a terminology checklist and human review",
-        "Check whether the input and output have the same character count",
-        "Measure only response time",
-        "Use an image filter on the source text"
+        "Check terminology and meaning on representative translations",
+        "Check reading level and output length on representative translations",
+        "Check translation latency across several document categories",
+        "Check target-language detection and count translated documents"
       ],
       "answer": 0,
-      "explanation": "Terminology and meaning need direct evaluation in translation cases.",
-      "hint": "Check fidelity to the domain, not just surface similarities.",
+      "explanation": "Compare the same realistic examples with an approved terminology list and human review of meaning, particularly for warnings. Fluency and length are insufficient.",
+      "hint": "What would distinguish fluent wording from a faithful warning?",
       "misconception": "translate-domain"
     },
     {
       "id": "l15-pii-handling",
       "family": "course-pii-handling",
-      "level": "challenge",
+      "level": "applied",
       "pool": "baseline",
       "prompt": "A team must identify phone numbers in incoming messages before broader processing. Which approach fits?",
       "choices": [
-        "Apply appropriate sensitive-entity detection and verify representative results",
-        "Use sentiment score as a proxy",
-        "Translate each incoming message before checking it for phone numbers",
-        "Increase text generation temperature"
+        "Detect phone number entities and validate results on representative inputs",
+        "Detect person names and redact the text around them",
+        "Classify each message by topic and redact billing topics",
+        "Detect sentiment and mask text from low-confidence messages"
       ],
       "answer": 0,
       "explanation": "Sensitive-entity detection addresses the category directly and should be validated.",
@@ -75,14 +75,14 @@
     {
       "id": "l15-summary-evidence",
       "family": "course-summary-evidence",
-      "level": "challenge",
+      "level": "applied",
       "pool": "checkpoint",
       "prompt": "A compliance summary must stay within the supplied policy. What design lets a reviewer check that?",
       "choices": [
-        "Ground the summary in policy text and link sources",
-        "Add plausible details from memory",
-        "Strip every reference before review",
-        "Judge only whether the summary is short"
+        "Use the supplied policy and link claims to its passages",
+        "Use the supplied policy and attach a link to its home page only",
+        "Use a general summary and compare its length to the policy",
+        "Use a benchmark summary built from similar policies"
       ],
       "answer": 0,
       "explanation": "Source references let a reviewer trace claims back to policy text.",
@@ -92,14 +92,14 @@
     {
       "id": "l15-language-service",
       "family": "course-language-service",
-      "level": "challenge",
+      "level": "foundation",
       "pool": "retake-1",
       "prompt": "A mobile app needs standard translation of short user-entered text with specified target language. What is a direct service fit?",
       "choices": [
-        "Azure Translator",
-        "Azure AI Search",
-        "Image editing",
-        "Custom speech training"
+        "Azure AI Translator",
+        "Azure AI Language entity recognition",
+        "Azure AI Language summarization",
+        "Azure AI Speech synthesis"
       ],
       "answer": 0,
       "explanation": "Translator directly addresses text translation.",
@@ -109,14 +109,14 @@
     {
       "id": "l15-entity-disambiguation",
       "family": "course-entity-disambiguation",
-      "level": "challenge",
+      "level": "foundation",
       "pool": "retake-2",
       "prompt": "A dispatch application confuses company names with location names. What should the extraction evaluation include?",
       "choices": [
-        "Label ambiguous examples with the correct entity category",
-        "Only sentences with no proper nouns",
-        "Only output token counts",
-        "Synthetic text without any expected labels"
+        "Label ambiguous names with their expected entity types",
+        "Label only unambiguous names with their expected entity types",
+        "Count all names identified without evaluating entity type",
+        "Compare extracted names with a list of frequent tokens"
       ],
       "answer": 0,
       "explanation": "Ambiguous labeled cases test category errors directly.",
@@ -126,14 +126,14 @@
     {
       "id": "l15-policy-shape",
       "family": "course-policy-shape",
-      "level": "challenge",
+      "level": "applied",
       "pool": "baseline",
       "prompt": "A downstream tool expects an enum for urgency. A text-analysis response contains an unknown value. What should the application do?",
       "choices": [
-        "Validate the enum and handle the invalid value explicitly",
-        "Assume the unknown label means highest urgency",
-        "Pass it through unchecked",
-        "Silently translate it into a random valid option"
+        "Reject the unknown enum value or route it for explicit recovery",
+        "Accept the value whenever the whole response parses as JSON",
+        "Map every unknown value to the highest urgency",
+        "Forward the value as free text to the strict consumer"
       ],
       "answer": 0,
       "explanation": "Schema and value validation prevent unexpected model output from becoming an action.",
@@ -143,14 +143,14 @@
     {
       "id": "l15-text-tone",
       "family": "course-text-tone",
-      "level": "challenge",
+      "level": "foundation",
       "pool": "checkpoint",
-      "prompt": "Two customer comments disagree in tone about different features of the same service. What output would help route each complaint?",
+      "prompt": "A review praises battery life and criticizes the display. What text-analysis output lets a support team route each point to the right team?",
       "choices": [
-        "Aspect-level sentiment tied to the feature mentioned",
-        "One random organization name per message",
-        "A single speech voice ID",
-        "An image mask"
+        "Sentiment by mentioned feature",
+        "Overall sentiment for the whole service",
+        "A count of feature mentions per comment",
+        "A single feature label for each comment"
       ],
       "answer": 0,
       "explanation": "Aspect-level results preserve which feature a sentiment describes.",

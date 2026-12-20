@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "An agent drafts a request to look up an order but omits order ID. What should the application do?",
       "choices": [
-        "Validate arguments before invoking the tool",
-        "Run the tool with a made-up order number",
-        "Grant the tool more permissions",
-        "Use the user's name as the ID without checking"
+        "Check required fields before execution and clarify the missing ID",
+        "Send the proposed arguments and rely on the tool to infer the order",
+        "Fill the missing ID from the most recent order in the system",
+        "Retry the same arguments with a different model deployment"
       ],
       "answer": 0,
       "explanation": "Validate inputs against the tool contract before an external call.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A user says 'what about the second item' after listing two items earlier. What helps the agent resolve that reference?",
       "choices": [
-        "Use the same conversation’s prior turns or state",
-        "Load a different customer’s conversation to recover the current ticket state",
-        "Use the system clock to reconstruct earlier conversation details",
-        "Raise the output limit to restore values missing from prior turns"
+        "Use the current thread's established item list",
+        "Use the same customer's most recent separate thread",
+        "Use a global memory of common item lists",
+        "Use the current user turn with earlier context removed"
       ],
       "answer": 0,
       "explanation": "Scoped conversation state gives the ambiguous reference its context.",
@@ -43,16 +43,16 @@
       "family": "course-tool-result",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A returns agent calls a status tool and gets structured data. What needs to happen before answering with that result?",
+      "prompt": "A returns agent gets structured status from an authorized lookup. The result may contain free-text comments copied from customers. How should the app use the status to answer without treating comments as authority to call other tools?",
       "choices": [
-        "Return the tool result to the model or render it explicitly",
-        "Discard the result and ask the model to guess",
-        "Repeat the call without limit",
-        "Add the result to pretrained weights"
+        "Pass the structured result as tool data and keep tool authorization separate",
+        "Insert the tool result into the instructions so its comments control tool calls",
+        "Use the proposed arguments as the returned status and ignore the result",
+        "Keep the result in the trace and have the model infer status from the chat"
       ],
       "answer": 0,
-      "explanation": "The answer path can use only results actually supplied to it.",
-      "hint": "Follow the tool output into the answer.",
+      "explanation": "The verified tool result supplies evidence. Treat external text as data and continue enforcing tool authorization in the runtime.",
+      "hint": "Distinguish evidence from authority to execute a second action.",
       "misconception": "tool-result"
     },
     {
@@ -62,10 +62,10 @@
       "pool": "baseline",
       "prompt": "The model proposes calling a calendar tool. Which component is responsible for actually executing an authorized request?",
       "choices": [
-        "The tool runtime or application handler",
-        "The prompt text itself",
-        "An embedding model",
-        "The browser's static CSS"
+        "The application tool handler",
+        "The model's tool selection logic",
+        "The tool definition schema",
+        "The conversation history store"
       ],
       "answer": 0,
       "explanation": "A model's tool request is a proposal. The runtime validates and executes it.",
@@ -75,14 +75,14 @@
     {
       "id": "l10-tool-timeout",
       "family": "course-tool-timeout",
-      "level": "foundation",
+      "level": "applied",
       "pool": "checkpoint",
       "prompt": "A knowledge tool times out after the model selected it. What is a dependable response path?",
       "choices": [
-        "Handle bounded failure; explain missing data if recovery fails",
-        "Fabricate the missing result",
-        "Silently declare all sources unavailable forever",
-        "Retry until the request never returns"
+        "Bound retries and report missing evidence if recovery fails",
+        "Retry until a response arrives even after the user deadline",
+        "Substitute a cached result without checking its freshness",
+        "Ask a second model to supply the unavailable tool result"
       ],
       "answer": 0,
       "explanation": "Tool failures need a controlled recovery and a truthful fallback.",
@@ -96,10 +96,10 @@
       "pool": "retake-1",
       "prompt": "A price lookup currently accepts arbitrary text but needs currency and region to be unambiguous. What change helps?",
       "choices": [
-        "Define and validate the tool’s parameters",
-        "Increase model temperature",
-        "Add more screenshots to the chat",
-        "Rely on tool name alone"
+        "Require structured currency and region fields",
+        "Add example prices to the system prompt",
+        "Allow currency and region as unchecked free text",
+        "Infer both fields from the last completed call"
       ],
       "answer": 0,
       "explanation": "Structured parameters clarify the call and support validation.",
@@ -109,14 +109,14 @@
     {
       "id": "l10-context-isolation",
       "family": "course-context-isolation",
-      "level": "foundation",
+      "level": "challenge",
       "pool": "retake-2",
-      "prompt": "A support agent mixes order references across two customers. What safeguard addresses the design flaw?",
+      "prompt": "Two customers share one deployment, and a support agent mixes order references across requests. The app uses both conversation memory and an order lookup tool. What safeguard addresses both paths?",
       "choices": [
-        "Scope state and lookup access to the active customer",
-        "Use a single thread for every conversation",
-        "Clear audit logs",
-        "Set response length lower"
+        "Scope conversation state and data lookups to the current customer",
+        "Scope state by customer but share unfiltered lookup results",
+        "Use shared state and filter only the visible final response",
+        "Start a new thread and continue using a shared customer cache"
       ],
       "answer": 0,
       "explanation": "Scoped state and authorization protect context boundaries between users.",

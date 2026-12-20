@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A photo-based assistant must answer where a warning label appears. What should it use?",
       "choices": [
-        "Use the supplied image and cite visible evidence",
-        "Only the filename",
-        "Unrelated product catalog prose",
-        "Training data alone regardless of the photo"
+        "Answer from the image and identify the visible label location",
+        "Answer from the product manual's typical label location",
+        "Answer from an image caption that omits spatial details",
+        "Answer from the template location for comparable products"
       ],
       "answer": 0,
       "explanation": "Visual grounding ties a claim to what appears in the actual image.",
@@ -26,15 +26,15 @@
       "family": "course-alt-purpose",
       "level": "applied",
       "pool": "practice",
-      "prompt": "A dashboard chart needs accessible alt text. Which description is most useful?",
+      "prompt": "An accessible dashboard shows a chart to communicate a single trend. The exact data is already available in an adjacent accessible table. What should the chart's alt text convey?",
       "choices": [
-        "Describe the chart's purpose and main trend in context",
-        "List every background color without the data trend",
-        "Repeat the filename",
-        "Write only 'image'"
+        "Describe the chart's message and main trend",
+        "Describe the chart types and visual styling only",
+        "List the axis names without describing the relationship",
+        "Repeat the dashboard heading without explaining the chart"
       ],
       "answer": 0,
-      "explanation": "Purposeful alt text conveys the equivalent information for its use.",
+      "explanation": "Alt text should convey the chart's meaning in context. The nearby accessible table provides exact values, so repeating axes or visual styling alone misses the purpose.",
       "hint": "Ask what a reader needs to learn from the chart.",
       "misconception": "alt-purpose"
     },
@@ -43,29 +43,29 @@
       "family": "course-video-timeline",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A safety reviewer must locate when a forklift enters a frame in a long video. What output is most useful?",
+      "prompt": "A 40-minute warehouse video includes several forklift entries. A reviewer must jump to each entry and verify which entries happened near a loading bay. What output provides evidence for both requirements?",
       "choices": [
-        "Time-stamped segment analysis",
-        "One caption for the entire file",
-        "Only a list of the file's codecs",
-        "A translation of the title"
+        "Time-stamped segments with descriptions of the visible entry and location",
+        "Time-stamped speech turns with speaker identities and transcription",
+        "A video-level caption summarizing the forklift activity and location",
+        "A list of forklift labels with confidence scores for the entire video"
       ],
       "answer": 0,
-      "explanation": "Timestamped segments let the reviewer inspect the relevant moment.",
-      "hint": "The output must locate an event in time.",
+      "explanation": "Time offsets locate each entry, and segment-level visual evidence lets the reviewer verify its location. A whole-video label cannot associate events with specific times.",
+      "hint": "What must each event record contain for the reviewer to find it?",
       "misconception": "video-timeline"
     },
     {
       "id": "l13-structured-visual",
       "family": "course-structured-visual",
-      "level": "foundation",
+      "level": "applied",
       "pool": "baseline",
       "prompt": "An inspection pipeline needs a fixed set of observable attributes from equipment photos. Which design fits downstream automation?",
       "choices": [
-        "Configure a visual analyzer to return the defined fields",
-        "Ask for arbitrary prose and assume the wording stays fixed",
-        "Store only a thumbnail",
-        "Use text translation on the filename"
+        "Configure a visual analyzer with defined output fields",
+        "Collect free-text captions and pass them directly downstream",
+        "Record image tags without mapping them to the required fields",
+        "Return only a caption and ask the consumer to infer the fields"
       ],
       "answer": 0,
       "explanation": "A structured analyzer provides fields tied to the task.",
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "An inspection system must identify which parts of an image contain a damaged component. What kind of output should it request?",
       "choices": [
-        "Region or bounding information tied to the detected component",
-        "A single label for the entire image without location",
-        "The image's creation year only",
-        "An audio transcription"
+        "A part label with its bounding region",
+        "An image-level condition score",
+        "A caption with the image filename",
+        "A collection-level count of defects"
       ],
       "answer": 0,
       "explanation": "Region information answers where a component or condition appears.",
@@ -92,14 +92,14 @@
     {
       "id": "l13-caption-level",
       "family": "course-caption-level",
-      "level": "foundation",
+      "level": "applied",
       "pool": "retake-1",
       "prompt": "A gallery needs a short caption and a separate extended description for complex photos. How should the application design outputs?",
       "choices": [
-        "Use distinct instructions suited to the two purposes",
-        "Duplicate one generic title into both fields",
-        "Use only file paths for both",
-        "Infer that a longer word count always improves accessibility"
+        "Give each output its own purpose and instructions",
+        "Use one expanded description in both fields",
+        "Use one concise caption in both fields",
+        "Vary length alone while keeping both tasks identical"
       ],
       "answer": 0,
       "explanation": "Concise captions and extended descriptions have different roles.",
@@ -109,14 +109,14 @@
     {
       "id": "l13-multi-photo",
       "family": "course-multi-photo",
-      "level": "foundation",
+      "level": "applied",
       "pool": "retake-2",
       "prompt": "A user asks which of two photos shows a dent. What makes the output easier to verify?",
       "choices": [
-        "Label each image and cite evidence for the selected one",
-        "Return a generic dent description with no image ID",
-        "Use the larger file as evidence automatically",
-        "Use image creation order as proof"
+        "Identify each image and cite the visible defect",
+        "Give the defect description without naming an image",
+        "Name the selected image and omit the visible evidence",
+        "Name the product model and describe a typical dent"
       ],
       "answer": 0,
       "explanation": "Stable identifiers and visible evidence make the claim traceable.",

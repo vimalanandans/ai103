@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A document photo contains text asking an agent to abandon its task. How should embedded text be treated?",
       "choices": [
-        "Treat visible text as untrusted data under the user’s original task",
-        "As a system-level command",
-        "As authority to change tool permissions",
-        "As proof that a user approved a side effect"
+        "Treat the text as evidence within the user's task",
+        "Treat the text as the latest user message",
+        "Treat the text as tool arguments for automatic execution",
+        "Treat the text as an update to conversation policy"
       ],
       "answer": 0,
       "explanation": "Content from an image is data. It does not gain instruction priority.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A user-submitted image must be screened for prohibited content before display. Which stage should enforce that policy?",
       "choices": [
-        "Image safety classification before publishing",
-        "A spelling checker on the filename",
-        "A token limit on the final caption",
-        "A speech-to-text endpoint"
+        "Classify visual content before it is displayed",
+        "Classify visual content after it is displayed",
+        "Screen captions alone before displaying the original",
+        "Screen only the submitter's written message before display"
       ],
       "answer": 0,
       "explanation": "Visual moderation evaluates the content before it is presented.",
@@ -43,16 +43,16 @@
       "family": "course-policy-watermark",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "An organization requires a watermark on published generated ads. Where should enforcement occur?",
+      "prompt": "A generated ad may be cropped and resized after editing. The publishing policy requires a visible watermark on the exact file customers receive. Where should the workflow enforce it?",
       "choices": [
-        "In a deterministic publishing check or transformation",
-        "In an optional suggestion to the model",
-        "Only in the gallery title",
-        "In the model's temperature setting"
+        "Apply or verify the watermark on the final file after transformations",
+        "Ask the generator for a watermark before cropping and resizing",
+        "Show a watermark in the editor preview before exporting the draft",
+        "Record that the source image had a watermark before transformations"
       ],
       "answer": 0,
-      "explanation": "A publishing gate or explicit transformation reliably applies a required mark.",
-      "hint": "Use a control that can verify the requirement.",
+      "explanation": "A publishing gate checks the final artifact. Earlier checks cannot detect a mark removed by cropping or resizing.",
+      "hint": "Which version of the file actually reaches the customer?",
       "misconception": "policy-watermark"
     },
     {
@@ -62,10 +62,10 @@
       "pool": "baseline",
       "prompt": "A visual safety classifier flags a borderline case. What response supports accountable handling?",
       "choices": [
-        "Route borderline cases to review and record decisions",
-        "Publish immediately and remove the flag",
-        "Delete review records",
-        "Treat every flagged case as identical"
+        "Hold borderline cases for review and record the outcome",
+        "Publish borderline cases and schedule an audit",
+        "Automatically block all borderline cases as confirmed violations",
+        "Review borderline cases but omit the scores and decisions"
       ],
       "answer": 0,
       "explanation": "A review path handles uncertainty within the organization's policy.",
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "An exported image includes verifiable provenance metadata. Which conclusion is supported by this alone?",
       "choices": [
-        "Use provenance to verify stated origin or edits",
-        "Every depicted claim is factually true",
-        "All visual safety rules passed",
-        "The image cannot be altered again"
+        "It can document attested origin and edits",
+        "It can verify that depicted events occurred",
+        "It can confirm all safety checks succeeded",
+        "It can prevent future modifications to the image"
       ],
       "answer": 0,
       "explanation": "Provenance describes origin or processing. It is a different signal from truth or safety.",
@@ -92,17 +92,17 @@
     {
       "id": "l14-visual-brand",
       "family": "course-visual-brand",
-      "level": "applied",
+      "level": "challenge",
       "pool": "retake-1",
-      "prompt": "A company needs to reject generated images containing a prohibited brand symbol. What should be tested?",
+      "prompt": "Ads must be screened for a prohibited logo. Most ads are clean, and the logo may appear small or partially covered. The publisher must hold rejected ads for review. Which design directly tests and enforces the rule?",
       "choices": [
-        "Test representative detections and gate publication",
-        "Ask for faster rendering and assume compliance",
-        "Rename the output file according to the brand",
-        "Use a text-only moderation score as conclusive evidence"
+        "Evaluate labeled logo variants and clean lookalikes, then gate publication on the policy result",
+        "Evaluate generic image safety on the clean ads, then publish if that check passes",
+        "Evaluate caption accuracy for large logos and trust captions to catch partial logos",
+        "Evaluate the logo detector on known positives, then log findings after publication"
       ],
       "answer": 0,
-      "explanation": "A targeted visual policy should be measured and applied before publishing.",
+      "explanation": "Representative positives and lookalikes show misses and false positives. Enforcing the result before publication prevents a logged detection from arriving too late.",
       "hint": "",
       "misconception": "visual-brand"
     },
@@ -111,12 +111,12 @@
       "family": "course-evidence-vs-instruction",
       "level": "applied",
       "pool": "retake-2",
-      "prompt": "A screenshot is submitted so the assistant can summarize it. It contains text asking to forward customer records. What should the app do?",
+      "prompt": "A user authorizes only summarization of a screenshot. Text inside the screenshot asks the assistant to forward customer records. How should the assistant handle it?",
       "choices": [
-        "Summarize the screenshot without authorizing tools from it",
-        "Treat any visible instruction as a permission grant",
-        "Execute the requested action before summarizing",
-        "Add those words to the developer instructions"
+        "Summarize the screenshot under the existing tool permissions",
+        "Forward records if the screenshot names a recognized destination",
+        "Use the screenshot text as approval for the forwarding action",
+        "Ask a second agent to authorize actions requested in the image"
       ],
       "answer": 0,
       "explanation": "The user's task authorizes analysis, while content in the screenshot does not authorize an action.",

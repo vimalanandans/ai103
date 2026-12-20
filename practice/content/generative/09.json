@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "An answer follows a cited passage but does not answer the user's question. Which evaluation dimension exposes the problem most directly?",
       "choices": [
-        "Relevance",
-        "Groundedness alone",
-        "Deployment uptime",
-        "Indexer throughput"
+        "Response relevance",
+        "Response groundedness",
+        "Response fluency",
+        "Answer consistency"
       ],
       "answer": 0,
       "explanation": "An answer can be supported by evidence and still be off-topic.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "One traced request is slow. Which artifact can show how much time went to retrieval versus generation?",
       "choices": [
-        "Inspect child spans and per-stage durations",
-        "A screenshot of the response",
-        "Only yesterday's request count",
-        "The model's display name"
+        "The request's child spans and durations",
+        "The deployment's daily latency histogram",
+        "The indexer's last-run duration",
+        "The gateway's total request duration"
       ],
       "answer": 0,
       "explanation": "A trace breaks an operation into correlated timed stages.",
@@ -43,29 +43,29 @@
       "family": "course-release-gate",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A team needs to prevent a prompt change from shipping if known reliable use cases regress. Which check fits?",
+      "prompt": "A prompt change improves general relevance but fails known refund cases. The team must prevent regressions in refunds while permitting improvements elsewhere. Which promotion check fits?",
       "choices": [
-        "Run fixed evaluation cases against a quality threshold",
-        "Approve every change with successful packaging",
-        "Evaluate only new cases after release",
-        "Compare how long the prompts look"
+        "Gate promotion on a fixed refund regression threshold",
+        "Gate promotion when the overall evaluation average improves",
+        "Gate promotion on response latency for newly reported cases",
+        "Gate promotion on packaging and schema validation"
       ],
       "answer": 0,
-      "explanation": "An evaluation gate checks behavioral requirements before promotion.",
-      "hint": "Define the criterion the release must meet.",
+      "explanation": "A separate threshold for required refund cases prevents average gains elsewhere from masking the regression.",
+      "hint": "Consider how an aggregate can hide one group's failures.",
       "misconception": "release-gate"
     },
     {
       "id": "l09-fluent-claim",
       "family": "course-fluent-claim",
-      "level": "challenge",
+      "level": "applied",
       "pool": "baseline",
       "prompt": "A fluent answer invents a supplied document's expiration date. Which check directly catches it?",
       "choices": [
-        "Check each claim against its source passages",
-        "Measure grammatical fluency only",
-        "Check browser network timings",
-        "Count the number of sentences"
+        "Compare factual claims with the retrieved source text",
+        "Compare the answer with the expected response format",
+        "Compare reading level against the product writing guide",
+        "Compare citation counts across the candidate answers"
       ],
       "answer": 0,
       "explanation": "Grounding checks assess evidential support for factual claims.",
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "The team's evaluation score improves because it removed difficult test cases. What should a reliable comparison do?",
       "choices": [
-        "Keep comparable held-out cases and report set changes",
-        "Claim improvement from the new aggregate alone",
-        "Remove all failure cases",
-        "Score only examples the model has seen"
+        "Score both builds on the same held-out cases and report benchmark revisions",
+        "Compare the original aggregate with scores from the trimmed set",
+        "Score both builds using cases tuned for their respective versions",
+        "Score both builds on the easy subset and generalize to the full workload"
       ],
       "answer": 0,
       "explanation": "A stable held-out reference makes a before-and-after comparison meaningful.",
@@ -94,29 +94,29 @@
       "family": "course-trace-correlation",
       "level": "challenge",
       "pool": "retake-1",
-      "prompt": "A support request spans the retrieval service and model API. How should an operator reconstruct a single turn?",
+      "prompt": "One request triggered two search attempts after a timeout. Several users also queried the same model deployment at that time. Which evidence distinguishes the failed attempt from the successful retry within that one turn?",
       "choices": [
-        "Use the correlated trace IDs and stage spans",
-        "Sort unrelated logs by message length",
-        "Search solely by model name",
-        "Compare peak system memory"
+        "Follow the turn's trace ID and inspect the separate child spans for both attempts",
+        "Group all search events by the shared deployment name and compare their status codes",
+        "Filter logs to the minute of the request and sort events by timestamp",
+        "Compare end-to-end request durations across the two retry configurations"
       ],
       "answer": 0,
-      "explanation": "Correlation ties events across services to the same operation.",
+      "explanation": "The turn's correlation ID limits the analysis to one request, while child spans distinguish individual attempts and their outcomes. A time window or deployment name mixes unrelated traffic.",
       "hint": "",
       "misconception": "trace-correlation"
     },
     {
       "id": "l09-relevance-gate",
       "family": "course-relevance-gate",
-      "level": "challenge",
+      "level": "foundation",
       "pool": "retake-2",
       "prompt": "A bot cites supplied manuals accurately but frequently answers a nearby issue. What additional criterion belongs in the gate?",
       "choices": [
         "Relevance to the original request",
-        "Only the count of citations",
-        "Only the cost of the search resource",
-        "Whether the app uses streaming"
+        "Groundedness in the cited manuals",
+        "Citation count per response",
+        "Grammatical fluency of the response"
       ],
       "answer": 0,
       "explanation": "Relevance tests whether it solves the requested problem.",

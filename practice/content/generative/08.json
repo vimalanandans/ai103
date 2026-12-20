@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A weekly updated help handbook must inform a model without retraining each week. Which architecture fits?",
       "choices": [
-        "Retrieve relevant indexed handbook passages for each question",
-        "Fine-tune the model every time a page changes",
-        "Paste the full handbook into every prompt indefinitely",
-        "Use a fixed generic system message alone"
+        "Retrieve current indexed passages at query time",
+        "Fine-tune monthly on a handbook export",
+        "Cache last week's answers for reuse",
+        "Index document titles and answer from model memory"
       ],
       "answer": 0,
       "explanation": "RAG grounds each answer in retrieved current material.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "Search returns a relevant paragraph, but the prompt trace shows only unrelated passages. What should be investigated?",
       "choices": [
-        "The application's context selection and assembly",
-        "Whether the text model can accept image input",
-        "Whether the storage account was created",
-        "The output audio format"
+        "Inspect the context selection and assembly step",
+        "Inspect how query embeddings are generated",
+        "Inspect whether the source finished ingesting",
+        "Inspect how the search service builds its candidate set"
       ],
       "answer": 0,
       "explanation": "Evidence was retrieved and then lost while building the model request.",
@@ -43,46 +43,46 @@
       "family": "course-cite-id",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "A user wants to verify which handbook paragraph supports an answer. What should be passed with each excerpt?",
+      "prompt": "The same handbook paragraph can appear in several changing search positions. A reviewer must open the source paragraph after the turn ends, even after reindexing or a new handbook revision. What should travel with each excerpt?",
       "choices": [
-        "A stable source identifier and location",
-        "Only a chunk's similarity score",
-        "A random index number restarted each request",
-        "An embedding vector without the excerpt"
+        "A persistent document and section ID with a revision reference",
+        "A search result position with the latest index refresh time",
+        "A query embedding and its similarity score for the excerpt",
+        "A request ID and the deployment name used for generation"
       ],
       "answer": 0,
-      "explanation": "Citations require an association between evidence and its retrievable source.",
-      "hint": "What lets the app resolve a passage after the turn ends?",
+      "explanation": "Persistent source references plus revision information let a reviewer find the evidence originally used. Ranks and scores can change between queries.",
+      "hint": "Which metadata survives reranking and identifies the version used?",
       "misconception": "cite-id"
     },
     {
       "id": "l08-rag-no-evidence",
       "family": "course-rag-no-evidence",
-      "level": "applied",
+      "level": "challenge",
       "pool": "baseline",
-      "prompt": "The retrieval step returns no document that answers an eligibility question. What response behavior is appropriate?",
+      "prompt": "An assistant must answer policy questions only from retrieved documents. A passage supports the enrollment deadline but gives no eligibility rule. The user asks both whether they qualify and when enrollment closes. What should the assistant return?",
       "choices": [
-        "State the evidence gap and ask for clarification if useful",
-        "Select an unrelated citation",
-        "Infer an answer from a title",
-        "Guarantee that the official answer is unknown to everyone"
+        "Cite the deadline and say the sources do not establish eligibility",
+        "Cite the deadline and infer eligibility from enrollment being open",
+        "Cite the deadline and deny eligibility because no rule was found",
+        "Omit both answers and report that no relevant evidence was retrieved"
       ],
       "answer": 0,
-      "explanation": "The app can describe its own lack of evidence without inventing a policy.",
+      "explanation": "The assistant can answer the supported part and abstain on the unsupported part. Enrollment dates do not establish who qualifies, and missing evidence does not prove ineligibility.",
       "hint": "",
       "misconception": "rag-no-evidence"
     },
     {
       "id": "l08-filtered-corpus",
       "family": "course-filtered-corpus",
-      "level": "applied",
+      "level": "foundation",
       "pool": "checkpoint",
       "prompt": "A support app handles product manuals in multiple languages. The user picks French. What retrieval control can constrain evidence language?",
       "choices": [
-        "Filter on a populated language metadata field",
-        "Set model temperature to zero",
-        "Increase the embedding dimensions",
-        "Rename the deployment"
+        "Apply a language metadata filter to candidate documents",
+        "Translate the query without filtering candidate documents",
+        "Set the model to answer in French regardless of evidence language",
+        "Use French synonyms in the query without restricting results"
       ],
       "answer": 0,
       "explanation": "A metadata filter constrains the candidate documents when metadata is present.",
@@ -96,10 +96,10 @@
       "pool": "retake-1",
       "prompt": "An edited help article remains stale in vector answers after the source change. What must happen for a typical precomputed-vector index?",
       "choices": [
-        "Reprocess changed chunks and their embeddings",
-        "Restart the browser only",
-        "Raise the model temperature",
-        "Change the final citation style"
+        "Reprocess changed chunks and regenerate their embeddings",
+        "Update chunk text while retaining its previous embedding",
+        "Regenerate query embeddings while retaining old article chunks",
+        "Recompute rankings without reprocessing the changed document"
       ],
       "answer": 0,
       "explanation": "The index must reflect the updated source text and its vector representation.",
@@ -109,14 +109,14 @@
     {
       "id": "l08-multiple-evidence",
       "family": "course-multiple-evidence",
-      "level": "applied",
+      "level": "challenge",
       "pool": "retake-2",
-      "prompt": "Two source versions disagree. Which design helps the application give a supportable answer?",
+      "prompt": "The index returns a current policy and a superseded version. They disagree, and a user asks about an event that predates the current policy. What retrieval design supports the answer?",
       "choices": [
-        "Preserve version metadata and prioritize evidence that applies to the request",
-        "Merge contradictory values into an average",
-        "Silently drop all citations",
-        "Average conflicting values from each document version and present one answer"
+        "Select evidence by applicability and effective date, retaining citations",
+        "Select whichever document has the highest similarity score",
+        "Select the newest upload regardless of its effective date",
+        "Combine both versions and cite the document with the newer filename"
       ],
       "answer": 0,
       "explanation": "Version and applicability metadata let the app select and explain the relevant evidence.",

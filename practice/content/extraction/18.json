@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "Invoices include line items whose columns must stay associated with the right rows. Which extraction output helps?",
       "choices": [
-        "Layout-aware table structure with text",
-        "A bare character count",
-        "A single unstructured topic label",
-        "An audio narration"
+        "A table with row and cell coordinates",
+        "A reading-order stream of plain text",
+        "A set of page-level category labels",
+        "A page summary with line items in prose"
       ],
       "answer": 0,
       "explanation": "Layout-aware extraction preserves positional and table structure needed downstream.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A scanned receipt cuts off the total. How should a structured extraction workflow represent it?",
       "choices": [
-        "Mark the required value missing or route to review",
-        "Guess the total from a typical purchase",
-        "Copy a line item as the total",
-        "Return a random value that fits the schema"
+        "Flag the total as missing and route it for review if needed",
+        "Infer a numeric total from only the visible line items",
+        "Use the largest visible amount as the total",
+        "Fill the total with a default so the record validates"
       ],
       "answer": 0,
       "explanation": "A valid output can signal missing evidence and avoid inventing a number.",
@@ -43,29 +43,29 @@
       "family": "course-agent-evidence",
       "level": "challenge",
       "pool": "practice",
-      "prompt": "An agent pulls a policy clause from a processed PDF. What output makes the claim auditable?",
+      "prompt": "An agent quotes a clause from a processed PDF with two revisions and repeated page numbers in scanned attachments. What output lets a reviewer locate the exact source used for the quote?",
       "choices": [
-        "Text with page or source references retained",
-        "A summary without source references",
-        "An unrelated database row count",
-        "The generated answer blended into the document"
+        "Keep the document revision, page or attachment ID, and source region",
+        "Keep the page number and analyzer confidence without revision metadata",
+        "Keep the document title and model request's trace identifier",
+        "Keep the generated quote and summary without its position"
       ],
       "answer": 0,
-      "explanation": "Source references let a reviewer verify the extracted clause against the original.",
-      "hint": "What lets a reader locate the passage?",
+      "explanation": "The revision, page or attachment, and region identify the original evidence even when page numbers repeat. Confidence is not a substitute for location.",
+      "hint": "Which identifiers distinguish two sources that share the same page number?",
       "misconception": "agent-evidence"
     },
     {
       "id": "l18-schema-analyzer",
       "family": "course-schema-analyzer",
-      "level": "challenge",
+      "level": "foundation",
       "pool": "baseline",
       "prompt": "A business process extracts the same four fields from onboarding forms. What should the analyzer return?",
       "choices": [
-        "A defined structured schema for those fields",
-        "Only a visual caption of the form",
-        "A bare count of pages",
-        "The source filename as every field"
+        "The four fields in a defined structured schema",
+        "A single layout-preserving transcription",
+        "A document classification and confidence score",
+        "A summary with any fields the analyzer finds salient"
       ],
       "answer": 0,
       "explanation": "A task-specific schema yields consistent output for the application.",
@@ -75,14 +75,14 @@
     {
       "id": "l18-markdown-workflow",
       "family": "course-markdown-workflow",
-      "level": "challenge",
+      "level": "applied",
       "pool": "checkpoint",
       "prompt": "Document content with headings and tables will feed downstream retrieval. Which representation helps keep meaningful structure?",
       "choices": [
-        "Structured markdown with relevant provenance",
-        "A single whitespace-free string",
-        "An image filename alone",
-        "A model's invented summary without evidence"
+        "Structured Markdown with headings, tables, and source references",
+        "Plain text that discards boundaries but retains source references",
+        "A short summary that omits table rows and headings",
+        "One image per page with filenames as citation text"
       ],
       "answer": 0,
       "explanation": "Markdown can preserve structure useful to chunking and reading.",
@@ -96,10 +96,10 @@
       "pool": "retake-1",
       "prompt": "A PDF contains text pages and scanned attachments. How should an ingestion test handle the two forms?",
       "choices": [
-        "Verify text extraction and OCR layout for scanned pages",
-        "Assume a successful run means all attachments were readable",
-        "Use only the title page as evidence",
-        "Set generation temperature higher"
+        "Compare extracted native text and OCR layout against known pages",
+        "Compare overall document status with the expected page count",
+        "Compare text from the title page against the expected title",
+        "Compare response time for native and scanned attachments"
       ],
       "answer": 0,
       "explanation": "Verify the actual output from each modality path in the source document.",
@@ -109,14 +109,14 @@
     {
       "id": "l18-field-verification",
       "family": "course-field-verification",
-      "level": "challenge",
+      "level": "applied",
       "pool": "retake-2",
       "prompt": "An analyzer extracts a bank balance from a page. How can a reviewer establish it is correct?",
       "choices": [
-        "Check the value and cited page region against the source",
-        "Check only that the output has numeric syntax",
-        "Infer truth because the model sounds confident",
-        "Accept the value if the file is large enough"
+        "Compare the value to its cited page region",
+        "Check whether the value satisfies the numeric schema",
+        "Compare the model confidence with the acceptance threshold",
+        "Compare the value with the average across similar documents"
       ],
       "answer": 0,
       "explanation": "Correct syntax is insufficient. The value must match the evidence on the source page.",
