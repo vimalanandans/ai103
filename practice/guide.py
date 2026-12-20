@@ -22,7 +22,7 @@ def load_guide():
                 raise ValueError(f"Invalid study section: {section_id}")
             seen.add(section_id)
             section = {"id": section_id, "title": title_text, "body": body.strip()}
-            if page_id in DOMAINS:
+            if page_id in DOMAINS and section_id.startswith("lesson-"):
                 lesson = SKILLS.get(section_id)
                 if not lesson or lesson.get("legacy") or lesson["domain"] != page_id:
                     raise ValueError(f"Study section has the wrong lesson or domain: {section_id}")

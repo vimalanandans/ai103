@@ -33,3 +33,30 @@ Use a workload identity with only the roles required for its calls. Verify netwo
 Use representative cases and report outcomes for groups that might be hidden by an overall average. Include language or dialect slices where they affect behavior. Combine evaluations with runtime controls, audit records, and human review for consequential actions.
 
 **Recall:** What would you add if general tests pass while one customer dialect fails?
+
+## plan-selection-map | Route from the requirement to a service
+
+```mermaid
+flowchart TD
+  A[Workload requirement] --> B{Primary task}
+  B -->|Create or reason in language| C[Foundry model]
+  B -->|Retrieve private content| D{Corpus needs}
+  D -->|Small managed file collection| E[File search]
+  D -->|Custom schema or filters| F[Azure AI Search]
+  D -->|Multiple sources with shared access policy| G[Knowledge layer]
+  B -->|Extract grounded fields| H[Document analyzer]
+  B -->|Bounded speech or language task| I[Foundry Tool]
+  B -->|Change live business state| J[Authorized application tool]
+```
+
+The service names and feature boundaries change. Use this as a decision framework, then verify the selected capability in current Microsoft documentation.
+
+## plan-triage | Distinguish quota, capacity, and access failures
+
+A throttle response alone does not identify its cause. Inspect status, error text, retry headers, deployment limits, and request estimates. Retry only transient failures with bounded backoff. A missing role assignment requires an authorization correction, not more retries.
+
+For service operations, separate control plane actions such as provisioning from data plane actions such as inference. Test the same operation using the actual runtime identity.
+
+## plan-release | Make deployment changes reproducible
+
+Capture infrastructure, project configuration, and deployment names as versioned inputs. Test authenticated inference against the intended deployment before promotion. Separate environments so routing changes can be rolled back by configuration.

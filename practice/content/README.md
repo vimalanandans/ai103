@@ -1,6 +1,6 @@
 # Practice content
 
-This directory holds the current 18-lesson course bank. [catalog.json](catalog.json) defines the five domains and maps assessment form names to their shared blueprint. Each domain directory contains one JSON file per lesson. The local app also loads [the original pilot bank](../bank.json) so existing question history and retrieval drills remain available.
+This directory holds the current 18-lesson course bank. [catalog.json](catalog.json) defines the five domains and maps assessment form names to their shared blueprint. Each domain directory contains one JSON file per lesson. The local app also loads [the original pilot bank](../bank.json) so existing question history and retrieval drills remain available. The [Study Mode guide](../guide/) includes additional decision diagrams and exam-topic overviews informed by the reviewed third-party study notes. See the [source reviews](SOURCE-REVIEWS.md) for the source-by-source adoption record.
 
 ## Assessment blueprint
 

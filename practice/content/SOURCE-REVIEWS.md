@@ -51,3 +51,15 @@ Review public study resources in order. Keep the review independent of question 
 - Do not absorb: copied prose, diagrams, branding, page layouts, or product/API assertions without independent official verification. Treat every external guide as a study aid, not as technical authority.
 - Content change: added hierarchy and section-writing guidance to the course-authoring skill, plus reading-page navigation and accessibility guidance to the learning-UX skill.
 - Attribution: this review uses the repository as a design reference; no text, image, diagrams, components, or code were copied. Check its reuse terms before adapting any assets or implementation.
+
+## Marco Grimaldi AI-103 Study Notes page review
+
+**Source:** [Study Notes site](https://marcogrimaldi29.com/ai-103-study-notes/) and the [source page collection](https://github.com/marcogrimaldi29/ai-103-study-notes/tree/main/src/pages). Pages reviewed in order: Foundry Foundations, Plan and manage, Generative AI and agentic solutions, Computer vision, Text and speech, Information extraction, SDK deep dive, and Exam tips and caveats. Source formats include page and section registries, Markdown-like content, diagrams, tables, and code examples.
+
+**Absorbed into local Study Mode:** task routing diagrams, deployment decision sequence, offline versus online RAG flow, tool execution boundary, evaluation dimensions, visual task routing, speech workflow, search-stage diagnostics, and a repeatable scenario reading method. Rewrote these as original Mermaid, tables, summaries, and decision prompts across the existing local guide pages. Added service comparisons and troubleshooting checkpoints where they map to the 18 local lessons.
+
+**Checked against Microsoft documentation:** objective coverage and weights were checked against the official AI-103 guide. Current Foundry Responses endpoint and evaluation boundaries, semantic reranking and vector filters, Content Understanding extraction and confidence/source grounding, and deployment geography were checked against current product pages. See the study sections for direct links to Microsoft Learn.
+
+**Not carried over as stable fact:** specific exam duration, region or deployment availability, role-name prescriptions, precise quota behavior, preview and GA status, retirement dates, model names, and SDK package versions. These can change by API and product surface. Keep the conceptual distinctions, but verify current details in Microsoft Learn and the owning lesson's locked runnable example. The local SDK section intentionally points learners to current lesson imports instead of copying an unverified version-specific example.
+
+**Compatibility note:** Existing course question IDs and families remain unchanged. Added sections use stable IDs and do not alter lesson-to-practice mappings.
