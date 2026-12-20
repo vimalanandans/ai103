@@ -4,7 +4,7 @@ Build a course companion that helps learners explain an Azure decision, try it i
 
 ## Architecture and design
 
-- `lessons/` contains the canonical 18-lesson path. `lessons-source-2/` maps optional companion episodes. The course objectives and recorded lesson titles govern the public course structure. See [Claude's course notes](CLAUDE.md) for original authoring context.
+- `lessons/` contains the canonical 18-lesson path. `lessons-source-2/` maps optional companion episodes. The course objectives and recorded lesson titles govern the public course structure. Start at the root [README](README.md), then use the owning lesson, practice, or infrastructure guide for details.
 - `practice/` is a separate loopback app. `app.py` handles HTTP, `study.py` owns grading and state, `content/` owns the reviewed course bank and `bank.json` preserves the original pilot content, and `web/` owns presentation. Use SQLite transactions and database constraints for state transitions. Leave per-lesson environments independent.
 - Choose the smallest implementation that meets the learner's need. Make state transitions explicit, use stable identifiers, and preserve old attempt snapshots during migrations. Add dependencies only when their benefit offsets installation and maintenance.
 - Keep primary actions in predictable locations across selection, hint, feedback, and review. Provide visible focus and keyboard navigation, disable shortcuts while entering text, and communicate statuses with text as well as color.

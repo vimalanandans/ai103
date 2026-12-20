@@ -122,6 +122,11 @@ Model deployments are **GlobalStandard**, which is pay-per-token, and Log Analyt
 Application Insights bill on ingestion. An idle environment costs approximately nothing, so it
 is reasonable to leave one provisioned between recording sessions. To tear it all down:
 
+Before enabling image or video models, check the current Azure pricing for the selected region
+and model; each generation request can incur charges. Check granted regional model quota with
+`az cognitiveservices usage list -l eastus2 -o table` before deploying. These values and prices
+change, so do not use a copied estimate as a current quote.
+
 ```powershell
 az group delete -n rg-ai103-mvp --yes --no-wait
 ```

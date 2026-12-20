@@ -160,11 +160,7 @@ uv run python m13_cu_video.py --video ./assets/clip.mp4
 # Video: 00:00.000 => 00:04.000
 Width: 1280   Height: 720
 
-Key Frames
-- 00:00.800 ![](keyFrame.800.jpg)
-- 00:01.600 ![](keyFrame.1600.jpg)
-- 00:02.400 ![](keyFrame.2400.jpg)
-- 00:03.200 ![](keyFrame.3200.jpg)
+Key frame timestamps: 00:00.800, 00:01.600, 00:02.400, 00:03.200. The extracted frame images are recording artifacts and are not included in this repository.
 ```
 
 `SAY` Four key frames from four seconds. **You're watching the 1 FPS sampling happen.** Anything faster is invisible to this pipeline -- a design decision up front, not a knob you tune later.

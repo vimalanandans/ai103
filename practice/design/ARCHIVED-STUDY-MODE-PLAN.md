@@ -1,4 +1,6 @@
-# AI-103 Study Mode implementation plan
+# Archived: AI-103 Study Mode implementation plan
+
+> **Status: completed.** This document records the original implementation scope. For current behavior and operating instructions, use the [Practice guide](../README.md) and the [Study Mode guide](../README.md#study-guide).
 
 ## Learner experience
 

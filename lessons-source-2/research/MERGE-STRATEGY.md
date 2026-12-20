@@ -40,11 +40,10 @@ lessons-source-2/
   README.md                    # companion track index and crosswalk
   guides/                      # original 26 episode guides, preserved
   code/                        # original 26 episode samples, preserved
-docs/
-  source-comparison.md         # merge decisions and detailed crosswalk
+  research/                    # comparison and integration decisions
 ```
 
-The folder already follows this split. The useful next step is a `lessons-source-2/README.md` index that groups the episodes by the canonical lesson number and calls out episodes with no direct match. The canonical `lessons/README.md` should link to that index once it exists. Add individual cross links only where they answer “what should I study next?” without repeating setup instructions.
+The repository follows this split. The companion README is the learner-facing episode crosswalk. Keep source comparisons and editorial integration decisions in `research/`, and add lesson-level links only when they provide useful optional study without repeating setup instructions.
 
 ## Criteria for moving an example into a canonical lesson
 
@@ -54,4 +53,4 @@ A new extension lesson is preferable when the example changes the architecture o
 
 ## Sources and validation
 
-See the [18 lesson index](../lessons/README.md), the [Source 2 episode guides](./guides), and the [initial comparison](./SOURCE-COMPARISON.md). This recommendation compares repository structure and topic coverage. It does not assert that every episode sample runs or that its service claims are current.
+See the [18 lesson index](../../lessons/README.md), the [Source 2 episode guides](../guides), and the [source comparison](./SOURCE-COMPARISON.md). This recommendation compares repository structure and topic coverage. It does not assert that every episode sample runs or that its service claims are current.

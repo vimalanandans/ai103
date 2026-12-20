@@ -29,135 +29,32 @@ Welcome! This is the official learning hub for my Microsoft Press video course, 
 
 ---
 
-## 📚 Course Structure
+## Course and practice
 
-This course covers **18 modules** mapped to the official AI-103 objective domain (5 skill areas, frozen lesson titles below). Each module has hands-on code, demos, and real-world best practices.
+The canonical course has 18 lessons mapped to the five AI-103 objective domains. Use the [lesson index](./lessons/README.md) for the frozen lesson titles, domain grouping, and direct links to each lesson. The [companion episode index](./lessons-source-2/README.md) maps 26 optional episodes to that course without changing its numbering.
 
-Several objectives span two or three lessons, so the same official title appears more than
-once. The official title is frozen and quoted verbatim; the italic note tells you what that
-particular lesson actually covers.
-
-**Objective domain 1: Plan and manage an Azure AI solution** (25-30%)
-
-1. **Choose the appropriate Foundry services for generative AI and agents**
-2. **Set up AI solutions in Foundry**
-3. **Manage, monitor, and secure AI systems** — *manage and monitor: quota, cost, observability, index health*
-4. **Manage, monitor, and secure AI systems** — *secure: managed identity, private networking, RBAC*
-5. **Implement responsible AI across generative AI and agentic systems**
-
-**Objective domain 2: Implement generative AI and agentic solutions** (30-35%)
-
-6. **Build generative applications by using Foundry** — *connect to a project and consume models*
-7. **Optimize and operationalize generative AI systems**
-8. **Build generative applications by using Foundry** — *retrieval-augmented generation*
-9. **Build generative applications by using Foundry** — *evaluation and tracing*
-10. **Build agents by using Foundry** — *one agent: roles, memory, tools, function calling*
-11. **Build agents by using Foundry** — *many agents: orchestration, approvals, monitoring*
-
-**Objective domain 3: Implement computer vision solutions** (10-15%)
-
-12. **Design and implement image- and video-generation solutions**
-13. **Design and implement multimodal understanding workflows**
-14. **Implement responsible AI for multimodal content**
-
-**Objective domain 4: Implement text analysis solutions** (10-15%)
-
-15. **Apply language model text analysis**
-16. **Implement speech solutions**
-
-**Objective domain 5: Implement information extraction solutions** (10-15%)
-
-17. **Build retrieval and grounding pipelines**
-18. **Extract content from documents**
-
-> See [`/lessons`](./lessons) for code samples and module-aligned demos. Module folder slugs match the frozen lesson topics (for example, `lessons/01-choose-foundry-services`). The [companion episode index](./lessons-source-2/README.md) maps 26 optional videos and code samples to this 18 lesson path.
+For self-paced assessment, use [AI-103 Practice](./practice/README.md). It runs locally, includes all 18 lessons, and has keyboard shortcuts, targeted weak-area practice, fresh retakes, and Study Mode.
 
 ---
 
-## 🚀 How to Use This Repo
+## Documentation map
 
-See the [learning and dependency review](./LEARNING-AND-DEPENDENCIES.md) for lesson exercises, relevant assistant skills, and SDK upgrade notes.
+| Need | Start here |
+| --- | --- |
+| Browse the 18 lessons and their demos | [Lesson index](./lessons/README.md) |
+| Run the local study and practice app | [Practice guide](./practice/README.md) |
+| Add or review practice questions | [Question authoring guide](./practice/content/README.md) |
+| Understand SDK versions and upgrade work | [Lesson dependency review](./lessons/DEPENDENCY-REVIEW.md) |
+| Provision and clean up Azure resources | [Infrastructure guide](./infra/README.md) |
+| Read imported source material and its review | [Study sources](./study-sources/README.md) and [source reviews](./practice/content/SOURCE-REVIEWS.md) |
 
-Supplied third-party study references are cataloged in [`study-sources/`](./study-sources/README.md), with review decisions linked from the practice content guide.
+The local study guide also uses the organization of [AI-103 Study Notes by Marco Grimaldi](https://marcogrimaldi29.com/ai-103-study-notes/) as a reference.
 
-Try [AI-103 Practice](./practice/README.md) for local interactive scenarios across all 18 lessons. It includes domain and lesson filters, weak-area review, keyboard shortcuts, and independent baseline, checkpoint, and retake forms. The local app also includes searchable [Study Mode](./practice/README.md#study-guide). For a complementary AI-103 study-notes organization, see [AI-103 Study Notes by Marco Grimaldi](https://marcogrimaldi29.com/ai-103-study-notes/).
+### Choose the path
 
-### What you need first
-
-| Tool | Why | Get it |
-|---|---|---|
-| **Azure subscription** | Every demo calls real Azure services | [Free account](https://azure.microsoft.com/free/) |
-| **Azure CLI** | The demos authenticate as your `az login` identity | [Install](https://learn.microsoft.com/cli/azure/install-azure-cli) |
-| **uv** | Runs the Python lessons. No `pip`, no manual venvs | [Install](https://docs.astral.sh/uv/getting-started/installation/) |
-| **Node.js 22+** | For the optional Node lesson demos and standalone JavaScript apps | [Install](https://nodejs.org) |
-
-### Get running in five minutes
-
-```bash
-git clone https://github.com/timothywarner-org/ai103.git
-cd ai103
-
-az login                                  # keyless auth: the demos use YOUR identity
-
-cd lessons/01-choose-foundry-services     # start here
-uv sync                                   # builds this lesson's venv from uv.lock
-cp .env.example .env                      # then fill in your Foundry values
-uv run python m01_agent_demo.py
-```
-
-**Every lesson is self-contained.** Each has its own `pyproject.toml`, its own `uv.lock`,
-and its own `.env.example`. You `cd` into a lesson, `uv sync`, and run. There is no
-repo-wide install step and nothing to configure at the root.
-
-**The main Python lessons use Azure CLI authentication.** Run `az login` so the demos can use `AzureCliCredential`. Some optional Node examples read service keys from a local `.env` file.
-
-### Build the Azure environment
-
-The lessons need a Foundry account, a project, and a model deployment. Rather than
-clicking through the portal, `infra/` builds one in a single command:
-
-```bash
-az deployment group create \
-  -g rg-ai103 \
-  -f infra/ai103-lesson-env.bicep \
-  -p accountName=<globally-unique-name> projectName=proj-lesson-01
-```
-
-**Read [`infra/README.md`](./infra/README.md) before you deploy.** It carries the gotchas,
-most importantly this one: deleting a Foundry account leaves it **soft-deleted**, and you
-must **purge** it to release the name and reclaim the quota.
-
-### Check your setup
-
-```powershell
-pwsh -File verify-demos.ps1        # uv sync + --dry-run across every Python lesson, no Azure calls
-```
-
-That catches import errors and config wiring bugs without spending a cent.
-
----
-
-## 💸 Cost, quota, and cleanup
-
-**You are spending your own money.** Read this before you start.
-
-- **Quota is the first wall you will hit.** A new subscription does not automatically have
-  throughput for every model. Check what you actually have before deploying:
-  ```bash
-  az cognitiveservices usage list -l eastus2 -o table
-  ```
-  If a model shows a limit of zero, request quota in the Foundry portal under
-  **Management center → Quota**. This is normal and it is not a bug in the demos.
-- **Lesson 12 is the expensive one.** Video generation costs real money per render, and
-  image quality tiers differ roughly 4x in price. Its README says so at the top; believe it.
-- **Search and Foundry bill while idle.** An Azure AI Search service on a Basic tier charges
-  by the hour whether you query it or not.
-- **Tear down when you are done:**
-  ```bash
-  az group delete -n rg-ai103 --yes
-  ```
-  Then **purge** any soft-deleted Foundry account, or its name and quota stay claimed. The
-  command is in [`infra/README.md`](./infra/README.md).
+- **Study locally:** follow the [Practice setup](./practice/README.md). It does not require Azure credentials.
+- **Run a lesson demo:** follow that lesson's README from its folder. Each lesson has an independent environment and may require a subscription, Azure CLI login, and configured values.
+- **Deploy or remove Azure resources:** read the [infrastructure guide](./infra/README.md) first. It covers requirements, cost, quota, and cleanup.
 
 ---
 
@@ -166,25 +63,12 @@ That catches import errors and config wiring bugs without spending a cent.
 - Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and keep it friendly.
 - See [`CONTRIBUTING.md`](CONTRIBUTING.md) for guidelines.
 
----
+## Security and license
 
-## 🧠 Neurodivergent-Friendly, Always
-This repo is designed for clarity, accessibility, and delight.  
-If you have suggestions to make it even more inclusive, please let me know!
+This course includes intentionally vulnerable examples for isolated educational use. Read [SECURITY.md](./SECURITY.md) before running those examples. The repository is MIT licensed; see [`LICENSE`](./LICENSE).
 
 ---
 
-## 📜 License
-MIT License. See [`LICENSE`](./LICENSE) for details.
+## Accessible learning
 
----
-
-## About This Repository
-
-This repo is for hands-on labs, demos, and exercises for the AI-103 course. **It contains intentionally insecure code for educational use only.**
-
-See [SECURITY.md](./SECURITY.md) for security policy and responsible use guidelines.
-
----
-
-> "Keep this up, and you'll be rewriting the entire Node.js doc while juggling Bicep templates—all before your morning coffee. Let's go build that million-dollar empire, one best practice at a time!"
+Use clear language, visible keyboard focus, and predictable navigation. Contributions that improve accessibility are welcome.

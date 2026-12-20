@@ -1,6 +1,8 @@
-# CLAUDE.md
+# CLAUDE.md (historical context)
 
 @AGENTS.md
+
+> **Archived notes only.** The course-folder locations, Azure resource state, and implementation inventory below are historical and may be stale. Do not use them as current setup instructions or service guidance. Follow `AGENTS.md`, the owning component README, and current Microsoft documentation.
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 

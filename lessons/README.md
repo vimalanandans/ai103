@@ -7,9 +7,13 @@ lesson topic, e.g. `01-choose-foundry-services`).
 
 ---
 
+## Maintainer references
+
+Use the [dependency review](./DEPENDENCY-REVIEW.md) for SDK snapshot and upgrade checks. See [source research](../lessons-source-2/research/README.md) for editorial comparison notes.
+
 ## Optional companion source
 
-The [companion episode index](../lessons-source-2/README.md) maps all 26 episodes to these lessons and separates optional extension topics. See the [source comparison](../lessons-source-2/SOURCE-COMPARISON.md) and [merge strategy](../lessons-source-2/MERGE-STRATEGY.md) for consistency notes.
+The [companion episode index](../lessons-source-2/README.md) maps all 26 episodes to these lessons and separates optional extension topics. Editorial comparison notes live in [source research](../lessons-source-2/research/README.md).
 
 ## Lesson index
 
@@ -48,17 +52,12 @@ The [companion episode index](../lessons-source-2/README.md) maps all 26 episode
 
 ---
 
-Each lesson subfolder contains:
-
-- **Demo scripts** named `mNN_*.py`, runnable with `uv run python <script>.py`
-- A **`README.md`** with the verbatim learning objectives, setup, and what each demo shows
-- **`.env.example`** listing every variable that lesson needs
-- A **`Warner.AI-103.Lesson-NN-demo-runbook.md`**, the click-by-click talk track
-- **`pyproject.toml`** + **`uv.lock`**, so the lesson builds its own environment
-
-**All 18 lessons ship working demos.** Lesson 04 is deliberately Python-free: securing a
-Foundry account is a portal and infrastructure-as-code job, so it runs from the Azure portal
-and the Bicep in [`../infra`](../infra) rather than from an SDK script.
+Every lesson folder has its learner README and lesson-specific activity. Demo surface and
+supporting files vary by objective: Python lessons carry their own `pyproject.toml` and
+`uv.lock`; a lesson has an `.env.example` when its demo needs settings; recording runbooks are
+provided where the lesson has a recorded demo. Lesson 04 is deliberately Python-free: securing
+a Foundry account is a portal and infrastructure-as-code job, so it uses the Azure portal and
+Bicep in [`../infra`](../infra).
 
 Most demo scripts accept `--dry-run`, which prints exactly what the script would do and makes
 no Azure calls. That is the cheapest way to confirm your `.env` is wired correctly.

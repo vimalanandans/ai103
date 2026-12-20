@@ -46,5 +46,5 @@ This index connects the 26 companion episodes to the maintained [18 lesson cours
 - `guides/` keeps all 26 original episode guides.
 - `code/` keeps all 26 original episode sample folders.
 - [`../lessons/`](../lessons/README.md) remains the objective mapped course.
-- [`./SOURCE-COMPARISON.md`](./SOURCE-COMPARISON.md) explains the source differences.
-- [`./MERGE-STRATEGY.md`](./MERGE-STRATEGY.md) records the non duplicating merge strategy.
+- [`research/SOURCE-COMPARISON.md`](./research/SOURCE-COMPARISON.md) compares topic coverage.
+- [`research/MERGE-STRATEGY.md`](./research/MERGE-STRATEGY.md) records the content integration rules.

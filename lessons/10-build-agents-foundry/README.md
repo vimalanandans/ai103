@@ -97,16 +97,9 @@ Both Python demos in this lesson are built on the **Microsoft Agent Framework** 
 | `ask.py` | Send one question to a named Foundry prompt agent: `python ask.py <agent-name> "question"`. |
 | `provision_knowledge.py` | One-time setup: seeds the `knowledge/` corpus into a vector store for file-search grounding. |
 
-### Node.js skeleton
+### Parked Node.js scaffold
 
-`node-demo/` holds a Bot Framework echo bot carried over during the AI-103 restructure. It is a scaffold, not a finished demo.
-
-```bash
-cd node-demo
-cp .env.sample .env   # fill in your Foundry project values
-npm install
-node index.js
-```
+`node-demo/` contains a carried-over Bot Framework echo-bot scaffold, not a supported course demo. It has no checked-in environment template or maintained setup instructions. Use the Python demos above for the Lesson 10 course path.
 
 ## Parked demo ideas
 
