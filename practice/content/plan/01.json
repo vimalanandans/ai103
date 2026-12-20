@@ -79,7 +79,7 @@
       "pool": "checkpoint",
       "prompt": "A model bake-off must choose between two deployments for a document assistant. Which comparison supports that decision?",
       "choices": [
-        "Run the same representative requests and compare quality, latency, and cost",
+        "Compare the same requests on quality, latency, and cost",
         "Ask one model questions from a simpler dataset",
         "Select whichever model has more parameters",
         "Compare response lengths instead of correctness"

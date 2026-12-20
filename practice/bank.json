@@ -263,7 +263,7 @@
       "pool": "practice",
       "prompt": "An indexed collection will support retrieval by vector search. What should a vector field store?",
       "choices": [
-        "Embeddings of the corresponding text chunks",
+        "Store embeddings for text chunks",
         "The search service URL",
         "Only the title of each file",
         "The final chatbot answer"
@@ -299,7 +299,7 @@
       "pool": "practice",
       "prompt": "A chunk contains a rule but its exception is consistently split into an adjacent chunk. Which test targets the problem?",
       "choices": [
-        "Compare section-aware chunks or overlap on boundary-sensitive queries",
+        "Test section-aware chunks or overlap on boundary queries",
         "Raise answer temperature",
         "Keep only the first sentence of each page",
         "Replace hybrid with keyword-only search"
@@ -318,7 +318,7 @@
       "prompt": "A new handbook document is in storage, and search returns only old results. Which first check follows the ingestion path?",
       "choices": [
         "Verify indexer execution and whether the new document reached the index",
-        "Change the chatbot system prompt",
+        "Revise the system prompt to include the new handbook’s key details",
         "Increase semantic reranker depth",
         "Increase answer length"
       ],
@@ -371,7 +371,7 @@
       "pool": "baseline",
       "prompt": "Most eligibility questions depend on conditions under a heading. Fixed-length chunks routinely separate the heading and its conditions. What change would you evaluate?",
       "choices": [
-        "Chunk by structure and preserve the heading with its conditions",
+        "Keep headings with conditions in structure-aware chunks",
         "Sort chunks by size",
         "Replace the index with generated summaries only",
         "Run the same search with more output tokens"
@@ -389,7 +389,7 @@
       "pool": "baseline",
       "prompt": "A blob has a new policy revision but a direct search returns the previous revision. Which evidence is most useful to check first?",
       "choices": [
-        "Indexer status and the indexed revision for that policy",
+        "Check indexer status and the indexed revision",
         "The model’s token count",
         "The browser version",
         "The number of items shown in the answer"
@@ -407,7 +407,7 @@
       "pool": "checkpoint",
       "prompt": "Why include an embedding field on each searchable passage?",
       "choices": [
-        "To compare passage and query vectors for similarity",
+        "Compare query and passage vectors",
         "To retain access tokens",
         "To store the generated answer",
         "To enable OCR on every query"
@@ -427,7 +427,7 @@
       "choices": [
         "Image extraction, OCR, and whether recognized text reaches the chunks",
         "Whether the query uses streaming",
-        "Whether generation uses a larger model",
+        "Change query streaming to expose scanned labels before model interpretation",
         "Whether answer citations are numbered"
       ],
       "answer": 0,
@@ -443,7 +443,7 @@
       "pool": "checkpoint",
       "prompt": "A segment contains a price table but the footnote that limits its use falls outside the segment. Which change best targets the missing context?",
       "choices": [
-        "Group the table with its associated footnote during chunking",
+        "Keep the table with its footnote in one chunk",
         "Remove all footnotes",
         "Retrieve the price table and invent a limit",
         "Add more answer tokens"
@@ -461,10 +461,10 @@
       "pool": "checkpoint",
       "prompt": "A newly uploaded guide is visible in blob storage but a direct search by document key finds nothing. Where should troubleshooting start?",
       "choices": [
-        "Check the indexer run and the resulting index entries",
-        "Tune the generation prompt",
-        "Change the order of chat messages",
-        "Lower response temperature"
+        "Check the indexer run and resulting index entries",
+        "Tune the generation prompt to ask for details from the new guide",
+        "Reorder chat messages so the guide appears in the current conversation",
+        "Lower response temperature to help the model recall the missing guide"
       ],
       "answer": 0,
       "explanation": "The direct lookup points to ingestion or projection before answer generation.",
@@ -479,7 +479,7 @@
       "pool": "practice",
       "prompt": "What does semantic reranking do to a set of search results?",
       "choices": [
-        "Reorders eligible retrieved candidates using semantic relevance",
+        "Rerank retrieved candidates by semantic relevance",
         "Creates chunks in storage",
         "Adds all unindexed documents to results",
         "Generates a new embedding model"
@@ -497,7 +497,7 @@
       "pool": "practice",
       "prompt": "Which comparison best tests whether hybrid retrieval helps on existing exact and paraphrase queries?",
       "choices": [
-        "Use the same corpus and queries, and compare the relevance of returned passages",
+        "Use identical queries and compare returned passage relevance",
         "Change the dataset and query set for every search mode",
         "Compare only answer lengths",
         "Use one query and one search mode"
@@ -515,10 +515,10 @@
       "pool": "practice",
       "prompt": "A relevant passage appears at rank 12, but only the first 5 passages reach the answer model. Which measure shows whether a change improves this handoff?",
       "choices": [
-        "How often the relevant passage appears in the first 5",
-        "Total size of the source corpus",
-        "How long the final answer is",
-        "The number of user accounts"
+        "Relevant passage rate in the first five results",
+        "Measure source corpus size before changing the retrieval cutoff",
+        "Increase final answer length so the model can mention more passages",
+        "Count user accounts that opened answers to infer retrieval coverage"
       ],
       "answer": 0,
       "explanation": "A relevance-at-k measure aligns with the context budget.",
@@ -534,7 +534,7 @@
       "prompt": "A semantic configuration uses a document title and content fields. What matters most when selecting the content field?",
       "choices": [
         "It contains descriptive searchable text relevant to the user’s query",
-        "It is the longest numeric field",
+        "Choose the longest numeric field to preserve the most descriptive text",
         "It contains a service secret",
         "It has the shortest field name"
       ],
@@ -569,7 +569,7 @@
       "pool": "baseline",
       "prompt": "Which experiment best isolates whether a search configuration improves retrieval quality?",
       "choices": [
-        "Run identical queries over the same index and compare against the same relevance labels",
+        "Use the same index and relevance labels for identical queries",
         "Compare a new index and new queries against older answer times",
         "Compare a single generated answer",
         "Measure deployment cost only"
@@ -679,7 +679,7 @@
       "choices": [
         "State that the evidence is insufficient and ask for clarification if useful",
         "Invent a plausible limit",
-        "Cite a loosely related document as proof",
+        "Cite a related reimbursement policy as proof of the limit, then invite correction",
         "Always reuse a previous answer"
       ],
       "answer": 0,
@@ -695,7 +695,7 @@
       "pool": "practice",
       "prompt": "The top search result contains the exact limit, and logs confirm it was passed into the model prompt. The answer gives a different amount. Where should you investigate next?",
       "choices": [
-        "Prompt use of context and answer-generation behavior",
+        "Inspect context use in answer generation",
         "Whether the blob exists in storage",
         "Whether the indexer started at all",
         "Whether the title was embedded"
@@ -713,10 +713,10 @@
       "pool": "practice",
       "prompt": "Which data should be retained when passing evidence chunks to the model for citations?",
       "choices": [
-        "Stable source identifiers and passage text",
-        "Only the chunk lengths",
-        "Only the query vector",
-        "The browser’s cookies"
+        "Keep stable source IDs with passage text",
+        "Store chunk length but omit stable source identifiers",
+        "Keep the query vector instead of source and passage metadata",
+        "Use browser cookies to identify the citation source"
       ],
       "answer": 0,
       "explanation": "Source identifiers associate claims and excerpts with the underlying documents.",
@@ -767,10 +767,10 @@
       "pool": "baseline",
       "prompt": "A trace shows the correct policy passage in the prompt. The response contradicts it. Which stage should you inspect first?",
       "choices": [
-        "Answer generation and context instructions",
-        "Storage upload",
-        "Text extraction",
-        "Index naming"
+        "Inspect answer generation and context instructions",
+        "Reupload source documents before checking answer generation",
+        "Rerun text extraction although the correct passage is already in the prompt",
+        "Rename the index so the model selects the intended content"
       ],
       "answer": 0,
       "explanation": "The trace demonstrates passage delivery, narrowing the likely failure to generation.",
@@ -821,10 +821,10 @@
       "pool": "checkpoint",
       "prompt": "The exact deadline appears in the text sent to the model, yet the response reports a different date. What stage is most useful to inspect next?",
       "choices": [
-        "How the answer prompt and model use supplied evidence",
-        "OCR initialization",
-        "Vector field dimensions",
-        "Storage directory layout"
+        "Inspect how the prompt and model use supplied evidence",
+        "Reinitialize OCR to recover a date already present in the prompt",
+        "Change vector dimensions to improve interpretation of the supplied date",
+        "Inspect the storage path for an earlier document version"
       ],
       "answer": 0,
       "explanation": "The correct text already reached the prompt. Examine generation and prompt assembly behavior.",
@@ -840,7 +840,7 @@
       "prompt": "What is a useful first step when a grounding answer is wrong?",
       "choices": [
         "Inspect the retrieved passages and the evidence passed into the prompt",
-        "Raise generation temperature immediately",
+        "Raise generation temperature before reviewing the retrieved passages and prompt",
         "Replace all source documents",
         "Assume the user’s question is flawed"
       ],
@@ -876,7 +876,7 @@
       "prompt": "An indexer reports success but important chunks are missing. What check narrows the issue?",
       "choices": [
         "Inspect warnings and compare indexed chunk contents with expected source sections",
-        "Check only the overall success flag",
+        "Trust the successful run as proof that all expected document sections were indexed",
         "Increase chatbot context length",
         "Sort the final answers by date"
       ],
@@ -893,7 +893,7 @@
       "pool": "practice",
       "prompt": "A restrictive metadata filter produces zero results. Removing it returns the expected passage. What diagnosis fits?",
       "choices": [
-        "The filter or stored metadata excludes the desired passage",
+        "Check the filter or metadata exclusion",
         "The model failed to cite the passage",
         "The passage has no embedding by definition",
         "OCR must have failed"
@@ -911,7 +911,7 @@
       "pool": "baseline",
       "prompt": "The assistant cannot explain a recently added policy. Which two artifacts most directly separate a search failure from a generation failure?",
       "choices": [
-        "Search hits and the prompt evidence passed to generation",
+        "Compare search hits with prompt evidence",
         "Application logo and network hostname",
         "Answer length and retry count alone",
         "Two differently worded user questions"
@@ -947,7 +947,7 @@
       "pool": "baseline",
       "prompt": "The ingestion run completed, but no child chunks were created for one file. What evidence should you look at?",
       "choices": [
-        "Per-document warnings and the extraction or projection output",
+        "Check document warnings, extraction, and projection",
         "Only the overall success timestamp",
         "The chat UI’s retry count",
         "The model’s response style"
@@ -967,7 +967,7 @@
       "choices": [
         "Retrieved passage IDs and the passage IDs actually sent to the model",
         "Two user interface themes",
-        "Only the final answer’s token count",
+        "Compare only answer token counts, without checking which evidence reached the model",
         "Only the number of files in storage"
       ],
       "answer": 0,
@@ -984,7 +984,7 @@
       "prompt": "A workflow is expected to call a search tool before answering. It gives a plausible answer with source names. What is the strongest direct evidence it used the tool?",
       "choices": [
         "A trace span showing the search tool call and returned results",
-        "Plausible wording in the answer",
+        "Treat plausible wording as proof the search tool returned relevant results",
         "Any footnote marker",
         "A low model temperature"
       ],
@@ -1001,10 +1001,10 @@
       "pool": "checkpoint",
       "prompt": "A batch indexer says the run succeeded. Pages scanned as images produce no useful child text. What is the next useful observation?",
       "choices": [
-        "OCR output, per-document warnings, and projected chunks",
-        "The chatbot response formatting",
-        "The number of chat sessions",
-        "Whether browser caching is enabled"
+        "Check OCR, document warnings, and projected chunks",
+        "Reformat the chatbot response before inspecting scanned page output",
+        "Count chat sessions to see whether the batch processed each page",
+        "Clear the browser cache before rerunning the OCR batch"
       ],
       "answer": 0,
       "explanation": "Inspecting the transformations reveals whether the source image became searchable text.",
@@ -1091,7 +1091,7 @@
       "pool": "baseline",
       "prompt": "Which implementation makes a retrieval call every time through its normal path?",
       "choices": [
-        "Application code explicitly calls retrieval before generation",
+        "Require retrieval in application code before generation",
         "An agent optionally chooses a tool",
         "The chatbot includes a generic search prompt",
         "The UI shows a source button"
@@ -1332,10 +1332,10 @@
       "pool": "retake",
       "prompt": "A new benefits bulletin exists in source storage but cannot be found by its document key. Which evidence helps locate the gap?",
       "choices": [
-        "Indexer run details and the indexed document record",
-        "Final answer length",
-        "Chat message styling",
-        "Per-user session duration"
+        "Check indexer runs and the indexed document record",
+        "Lengthen the final answer so it can include the bulletin contents",
+        "Adjust chat styling to make the new bulletin searchable",
+        "Check per-user session duration before checking document ingestion"
       ],
       "answer": 0,
       "explanation": "Trace the source through ingestion and verify whether indexing produced the expected document.",
@@ -1372,7 +1372,7 @@
       "choices": [
         "Run the same queries against the same corpus with fixed relevance judgments",
         "Change the corpus in the hybrid run",
-        "Compare only the length of model answers",
+        "Change the corpus for the hybrid run and attribute results to vector search",
         "Use different topics for the two runs"
       ],
       "answer": 0,
@@ -1465,7 +1465,7 @@
       "pool": "retake",
       "prompt": "The search service returns a passage that contains the requested policy, yet the answer is unsupported. What comparison shows whether the app dropped it before generation?",
       "choices": [
-        "Compare search result IDs with the evidence IDs in the model request",
+        "Compare result IDs with evidence IDs sent to the model",
         "Compare the front-end theme on two devices",
         "Compare only the answer lengths",
         "Compare two storage account names"
@@ -1484,7 +1484,7 @@
       "pool": "retake",
       "prompt": "A product assistant produces a believable answer. The team must establish that it actually called the retrieval tool. What evidence is decisive?",
       "choices": [
-        "A trace of the tool invocation and returned results",
+        "Inspect the tool call trace and returned results",
         "A paragraph that sounds specific",
         "A link that resembles the site URL",
         "The chosen answer’s typography"
@@ -1504,7 +1504,7 @@
       "prompt": "An ingestion job completes, but scanned annexes yield no indexed text. What should the operator inspect?",
       "choices": [
         "Per-document warnings, recognition output, and projected chunks",
-        "Response streaming settings",
+        "Adjust streaming before checking OCR output for each scanned annex",
         "The user’s display settings",
         "Chat session totals"
       ],
@@ -1561,7 +1561,7 @@
       "prompt": "A workflow must fetch approved guidance before recommending a compliance action and stop if no evidence is found. What design enforces this?",
       "choices": [
         "Require retrieval in the workflow and gate the recommendation on usable results",
-        "Allow the model to choose an optional search tool",
+        "Let the model decide whether to search and answer without evidence when needed",
         "Generate advice and search afterwards",
         "Substitute a citation from memory on failure"
       ],

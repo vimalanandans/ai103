@@ -29,7 +29,7 @@
       "prompt": "A video-generation request returns an operation ID before a video is ready. What should the application do?",
       "choices": [
         "Track the operation until a terminal state and fetch the successful output",
-        "Treat job creation as the finished video",
+        "Treat the returned operation ID as the finished video file for immediate download",
         "Send the same request continuously",
         "Use the operation ID as a media URL"
       ],
@@ -79,7 +79,7 @@
       "pool": "checkpoint",
       "prompt": "A producer wants a variant of an existing generated video with a different lighting style. Which workflow uses the source clip?",
       "choices": [
-        "Video remix or editing with the source and new instructions",
+        "Remix the source clip with new instructions",
         "Synthesize a voice clip only",
         "Create a new index for footage metadata",
         "Change the file extension"
@@ -96,7 +96,7 @@
       "pool": "retake-1",
       "prompt": "A long video generation operation ends in a failed state. How should a client react?",
       "choices": [
-        "Surface the failure and avoid treating the output as ready",
+        "Show the failure and keep the output marked incomplete",
         "Report success and link a nonexistent file",
         "Poll forever even after failure",
         "Duplicate the same job on every poll"

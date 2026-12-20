@@ -11,7 +11,7 @@
       "pool": "practice",
       "prompt": "A photo-based assistant must answer where a warning label appears. What should it use?",
       "choices": [
-        "The supplied image and an answer grounded in visible evidence",
+        "Use the supplied image and cite visible evidence",
         "Only the filename",
         "Unrelated product catalog prose",
         "Training data alone regardless of the photo"
@@ -113,7 +113,7 @@
       "pool": "retake-2",
       "prompt": "A user asks which of two photos shows a dent. What makes the output easier to verify?",
       "choices": [
-        "Label the image inputs and reference visible evidence for the identified image",
+        "Label each image and cite evidence for the selected one",
         "Return a generic dent description with no image ID",
         "Use the larger file as evidence automatically",
         "Use image creation order as proof"

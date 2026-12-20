@@ -11,7 +11,7 @@
       "pool": "practice",
       "prompt": "Requests succeed normally but exceed model limits during minute-long bursts. What is the most useful first action?",
       "choices": [
-        "Inspect rate-limit metrics and add bounded retry with backoff",
+        "Check rate limits; retry with bounded backoff",
         "Retry every request instantly without limit",
         "Change the search analyzer",
         "Increase temperature"
@@ -28,7 +28,7 @@
       "pool": "practice",
       "prompt": "Monthly cost rises while request count stays flat. Which measurement should the owner compare first?",
       "choices": [
-        "Input and output token consumption per request and deployment",
+        "Compare token use per request and deployment",
         "The browser version used for requests",
         "The number of search index fields only",
         "The application logo size"
@@ -46,7 +46,7 @@
       "prompt": "A batch marks ingestion successful, but questions about recently uploaded content fail. Which comparison isolates ingestion health?",
       "choices": [
         "Check recent indexer warnings and whether expected records exist in the index",
-        "Check only the model temperature",
+        "Tune model temperature before inspecting the uploaded records in search results",
         "Count application sessions",
         "Check the app's welcome message"
       ],
@@ -79,7 +79,7 @@
       "pool": "checkpoint",
       "prompt": "A new release produces more unsupported answers. Which test measures the suspected regression directly?",
       "choices": [
-        "Run fixed evaluation queries and compare answer support against their retrieved evidence",
+        "Run fixed queries and compare answers with retrieved evidence",
         "Compare only total token limits",
         "Count new app instances",
         "Check whether tracing is enabled without inspecting results"
@@ -99,7 +99,7 @@
         "Request rate, token rate, and throttled responses by deployment and time window",
         "File sizes and browser screen widths",
         "Total storage capacity and theme",
-        "Only the most recent successful request"
+        "Correlate file sizes and browser widths with throttled responses by deployment"
       ],
       "answer": 0,
       "explanation": "Correlating rate signals with throttling helps identify the binding limit.",
@@ -113,10 +113,10 @@
       "pool": "retake-2",
       "prompt": "A replacement index returns more results but the useful document rarely appears in the first three. Which measure addresses the problem?",
       "choices": [
-        "Relevance at the context cutoff on a fixed evaluation set",
-        "Total number of indexed documents",
-        "Maximum token output",
-        "Number of portal users"
+        "Measure relevance at the context cutoff on a fixed set",
+        "Count all indexed documents, whether or not they reach model context",
+        "Raise generated token limits to improve search result relevance",
+        "Count portal users to estimate the usefulness of top-ranked matches"
       ],
       "answer": 0,
       "explanation": "Ranking quality at the top of the list affects the evidence available to the app.",

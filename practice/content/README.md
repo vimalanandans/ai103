@@ -57,7 +57,7 @@ For a first pass, study the plan-and-manage and generative/agentic lessons (01â€
 
 1. Open the lesson README and the matching JSON file above. Check the course's [authoring skill](../../.agents/skills/ai103-course-authoring/SKILL.md).
 2. Add a stable `id` and globally unique `family`. Keep IDs unchanged after learners use them. A materially different scenario should get a new family. `pool` is `practice` or one of the form names in the catalog.
-3. Choose a `level` of `foundation`, `applied`, or `challenge`. Write a scenario with four distinct choices, a zero-based `answer` index, an `explanation`, and a `misconception` tag. Practice items also need a hint that nudges reasoning. Scored items should leave `hint` empty.
+3. Choose a `level` of `foundation`, `applied`, or `challenge`. Write a scenario with four distinct choices, a zero-based `answer` index, an `explanation`, and a `misconception` tag. Keep options parallel in grammar, specificity, and detail; do not make the keyed option consistently longer or more qualified. Practice items also need a hint that nudges reasoning. Scored items should leave `hint` empty.
 4. Review the question against the source, check that one answer satisfies the constraints, and check that distractors fail for a clear reason. Preserve provenance in the lesson-level `source` field and cross-check Microsoft Learn when service behavior matters.
 5. Run the application's `--check` and regression suite. Startup rejects duplicate families, missing lesson practice levels and scored forms that do not match the blueprint.
 

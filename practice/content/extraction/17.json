@@ -45,7 +45,7 @@
       "pool": "practice",
       "prompt": "A workflow requires retrieval every time before a policy response. Which integration achieves that guarantee?",
       "choices": [
-        "Make retrieval a required workflow step and handle empty evidence",
+        "Require retrieval and handle empty evidence",
         "Expose optional search and assume it always runs",
         "Infer retrieval from a plausible citation",
         "Store only old model responses"
@@ -62,7 +62,7 @@
       "pool": "baseline",
       "prompt": "An enriched document contains extracted text but the searchable child index does not. What should the engineer inspect?",
       "choices": [
-        "Index projections and child document field mappings",
+        "Inspect child mappings and index projections",
         "The app's header CSS",
         "The response temperature alone",
         "The speech recognition locale"
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "A team wants to compare semantic reranking with its current hybrid results. What makes the comparison useful?",
       "choices": [
-        "Run matched queries and compare relevant candidates near the top",
-        "Use different topics for both runs",
-        "Compare only answer font sizes",
-        "Ignore ranking and check index size"
+        "Run matched queries; compare top-ranked relevant passages",
+        "Use different query topics for each mode, then compare the top results",
+        "Compare answer font sizes across the semantic and hybrid searches",
+        "Ignore rank position and compare total index size between runs"
       ],
       "answer": 0,
       "explanation": "Holding the query set fixed lets the ranking result be evaluated.",
@@ -113,7 +113,7 @@
       "pool": "retake-2",
       "prompt": "A layered retrieval pipeline stops finding tables from PDFs after a change. What is a useful diagnostic sequence?",
       "choices": [
-        "Inspect extraction, chunks, index projection, and ranked matches for a known table",
+        "Check extraction, chunking, projection, and ranked results for the known table",
         "Change the model size before collecting evidence",
         "Read only the final answer and assume the index is fine",
         "Delete all documents and recreate them without recording results"

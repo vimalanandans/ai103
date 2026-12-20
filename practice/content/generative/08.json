@@ -96,7 +96,7 @@
       "pool": "retake-1",
       "prompt": "An edited help article remains stale in vector answers after the source change. What must happen for a typical precomputed-vector index?",
       "choices": [
-        "Reprocess and update the affected chunks and embeddings",
+        "Reprocess changed chunks and their embeddings",
         "Restart the browser only",
         "Raise the model temperature",
         "Change the final citation style"
@@ -116,7 +116,7 @@
         "Preserve version metadata and prioritize evidence that applies to the request",
         "Merge contradictory values into an average",
         "Silently drop all citations",
-        "Let the model invent a newer version number"
+        "Average conflicting values from each document version and present one answer"
       ],
       "answer": 0,
       "explanation": "Version and applicability metadata let the app select and explain the relevant evidence.",

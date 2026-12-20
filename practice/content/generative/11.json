@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A triage agent routes a claim to a specialist. What should a dependable handoff contain?",
       "choices": [
-        "Only the required case context in a defined structure",
-        "All unrelated previous conversations",
-        "No context at all",
-        "The specialist's secret credential"
+        "Pass only required case context in a defined structure",
+        "Pass unrelated conversations to the specialist for additional context",
+        "Invoke the specialist without context from the incoming case",
+        "Include a secret credential in the specialist’s case context"
       ],
       "answer": 0,
       "explanation": "A handoff contract gives the downstream agent the minimum required information.",
@@ -62,7 +62,7 @@
       "pool": "baseline",
       "prompt": "Two independent agents review a draft for legal and brand requirements. Both checks must finish before publication. Which structure fits?",
       "choices": [
-        "Fan out the checks and gate publication on both results",
+        "Run checks in parallel; publish only after both pass",
         "Publish after the first finishes",
         "Ask one to overwrite the other result",
         "Run both checks after publication"
@@ -80,7 +80,7 @@
       "prompt": "A specialist receives a task but the overall workflow later loses it. What evidence helps find the failure?",
       "choices": [
         "Trace the handoff and specialist execution under the same workflow ID",
-        "Check only the final sentence length",
+        "Count tools to infer where the workflow lost the specialist’s task handoff",
         "Inspect unrelated UI settings",
         "Count the number of available tools"
       ],
@@ -97,7 +97,7 @@
       "prompt": "After approval an external request times out. A retry could create the same external record twice. What design controls that outcome?",
       "choices": [
         "Use an idempotent action identifier or check already-applied state before retrying",
-        "Retry with a different random identifier every time",
+        "Retry with a new identifier each time to avoid reusing a possibly completed action",
         "Ask a second model to guess whether it ran",
         "Remove the timeout"
       ],

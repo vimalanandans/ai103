@@ -96,7 +96,7 @@
       "pool": "retake-1",
       "prompt": "A PDF contains text pages and scanned attachments. How should an ingestion test handle the two forms?",
       "choices": [
-        "Verify readable text extraction and OCR output with layout for scanned pages",
+        "Verify text extraction and OCR layout for scanned pages",
         "Assume a successful run means all attachments were readable",
         "Use only the title page as evidence",
         "Set generation temperature higher"
@@ -113,7 +113,7 @@
       "pool": "retake-2",
       "prompt": "An analyzer extracts a bank balance from a page. How can a reviewer establish it is correct?",
       "choices": [
-        "Compare the extracted value and cited page region with the source",
+        "Check the value and cited page region against the source",
         "Check only that the output has numeric syntax",
         "Infer truth because the model sounds confident",
         "Accept the value if the file is large enough"

@@ -29,7 +29,7 @@
       "prompt": "A team must reproduce a Foundry environment for staging and production. What should define the shared resource configuration?",
       "choices": [
         "Version-controlled infrastructure as code with environment parameters",
-        "An operator's unrecorded portal clicks",
+        "Recreate each environment from portal clicks recorded in an operator’s notes",
         "A shared development key",
         "The project's chat history"
       ],
@@ -48,7 +48,7 @@
         "The application's required data-plane access at the serving resource",
         "The GitHub issue triage role",
         "The resource group's location label",
-        "The developer's cached portal session"
+        "Use the developer’s cached session to authorize the app’s model request"
       ],
       "answer": 0,
       "explanation": "Management permissions and inference permissions are separate.",
@@ -65,7 +65,7 @@
         "The deployment option's documented processing geography and current regional availability",
         "The URL label alone",
         "The shortest deployment name",
-        "The developer workstation region"
+        "Use the workstation region as the deployment’s processing location for compliance"
       ],
       "answer": 0,
       "explanation": "Different deployment options have different processing boundaries.",
@@ -79,7 +79,7 @@
       "pool": "checkpoint",
       "prompt": "A pipeline creates a model deployment. What check establishes the application can actually use it?",
       "choices": [
-        "A small authenticated inference smoke test against that deployment",
+        "Run authenticated inference against that deployment",
         "Only a successful template lint run",
         "A screenshot of the resource group",
         "The application dependency lock alone"
@@ -99,7 +99,7 @@
         "Read the project endpoint and deployment name from environment-specific configuration",
         "Hard-code a single team member's endpoint",
         "Derive the endpoint from a prompt",
-        "Share production credentials with all environments"
+        "Hard-code a known developer endpoint so both environments share a fixed target"
       ],
       "answer": 0,
       "explanation": "Environment configuration keeps the build reusable and its target explicit.",
@@ -113,7 +113,7 @@
       "pool": "retake-2",
       "prompt": "A new model deployment is ready but the current one serves production. How can the team test the change with a clear rollback?",
       "choices": [
-        "Smoke-test the new deployment and switch controlled traffic through configuration",
+        "Test the new deployment; shift traffic through configuration",
         "Delete the current deployment before testing",
         "Change every client locally without version control",
         "Assume equal behavior because both deployments are reachable"

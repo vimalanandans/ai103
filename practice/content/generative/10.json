@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "A user says 'what about the second item' after listing two items earlier. What helps the agent resolve that reference?",
       "choices": [
-        "The correct conversation's previous turns or state",
-        "A different user's conversation",
-        "Only the system clock",
-        "A larger output limit"
+        "Use the same conversation’s prior turns or state",
+        "Load a different customer’s conversation to recover the current ticket state",
+        "Use the system clock to reconstruct earlier conversation details",
+        "Raise the output limit to restore values missing from prior turns"
       ],
       "answer": 0,
       "explanation": "Scoped conversation state gives the ambiguous reference its context.",
@@ -79,7 +79,7 @@
       "pool": "checkpoint",
       "prompt": "A knowledge tool times out after the model selected it. What is a dependable response path?",
       "choices": [
-        "Handle the bounded failure and explain missing data if recovery fails",
+        "Handle bounded failure; explain missing data if recovery fails",
         "Fabricate the missing result",
         "Silently declare all sources unavailable forever",
         "Retry until the request never returns"
@@ -96,7 +96,7 @@
       "pool": "retake-1",
       "prompt": "A price lookup currently accepts arbitrary text but needs currency and region to be unambiguous. What change helps?",
       "choices": [
-        "Define and validate explicit parameters in the tool schema",
+        "Define and validate the tool’s parameters",
         "Increase model temperature",
         "Add more screenshots to the chat",
         "Rely on tool name alone"
@@ -113,7 +113,7 @@
       "pool": "retake-2",
       "prompt": "A support agent mixes order references across two customers. What safeguard addresses the design flaw?",
       "choices": [
-        "Scope conversation state and lookup permissions to the current customer",
+        "Scope state and lookup access to the active customer",
         "Use a single thread for every conversation",
         "Clear audit logs",
         "Set response length lower"

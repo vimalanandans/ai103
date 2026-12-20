@@ -11,7 +11,7 @@
       "pool": "practice",
       "prompt": "An Azure-hosted worker calls Foundry without storing a key. Which approach fits?",
       "choices": [
-        "Enable a managed identity and grant it required data-plane permissions",
+        "Grant the workload identity required data-plane access",
         "Put an admin key in the image",
         "Grant subscription Owner to all developers",
         "Use a shared password in source control"
@@ -29,7 +29,7 @@
       "prompt": "A VM reaches a Foundry hostname but resolves it to a public IP after a private endpoint was added. What should the operator examine?",
       "choices": [
         "Private DNS records and the network link for the expected name",
-        "Inference output temperature",
+        "Tune inference temperature when the private endpoint hostname resolves publicly",
         "The model's training cutoff",
         "The VM display resolution"
       ],
@@ -45,7 +45,7 @@
       "pool": "practice",
       "prompt": "An app only needs inference. A proposal grants Contributor on the subscription. What would reduce privilege?",
       "choices": [
-        "Give the workload identity the narrowly scoped inference role",
+        "Give the workload identity a scoped inference role",
         "Give every app a new subscription Owner",
         "Keep the broad role and hide its name",
         "Share a developer token indefinitely"
@@ -113,7 +113,7 @@
       "pool": "retake-2",
       "prompt": "A new role assignment has been deployed. What is the best end-to-end verification?",
       "choices": [
-        "Make the intended inference call as the workload identity and check the result",
+        "Call inference as the workload identity and verify the result",
         "Assume the infrastructure deployment proves access",
         "Retry as an administrator instead",
         "Inspect the region label"

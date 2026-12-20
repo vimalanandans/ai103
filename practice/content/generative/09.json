@@ -28,7 +28,7 @@
       "pool": "practice",
       "prompt": "One traced request is slow. Which artifact can show how much time went to retrieval versus generation?",
       "choices": [
-        "Child spans and their durations for the request",
+        "Inspect child spans and per-stage durations",
         "A screenshot of the response",
         "Only yesterday's request count",
         "The model's display name"
@@ -45,7 +45,7 @@
       "pool": "practice",
       "prompt": "A team needs to prevent a prompt change from shipping if known reliable use cases regress. Which check fits?",
       "choices": [
-        "Run a representative fixed evaluation suite with a quality threshold",
+        "Run fixed evaluation cases against a quality threshold",
         "Approve every change with successful packaging",
         "Evaluate only new cases after release",
         "Compare how long the prompts look"
@@ -62,7 +62,7 @@
       "pool": "baseline",
       "prompt": "A fluent answer invents a supplied document's expiration date. Which check directly catches it?",
       "choices": [
-        "Compare each material claim with source passages",
+        "Check each claim against its source passages",
         "Measure grammatical fluency only",
         "Check browser network timings",
         "Count the number of sentences"
@@ -79,7 +79,7 @@
       "pool": "checkpoint",
       "prompt": "The team's evaluation score improves because it removed difficult test cases. What should a reliable comparison do?",
       "choices": [
-        "Keep comparable held-out cases and report any changed composition",
+        "Keep comparable held-out cases and report set changes",
         "Claim improvement from the new aggregate alone",
         "Remove all failure cases",
         "Score only examples the model has seen"

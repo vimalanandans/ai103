@@ -11,7 +11,7 @@
       "pool": "practice",
       "prompt": "A document photo contains text asking an agent to abandon its task. How should embedded text be treated?",
       "choices": [
-        "As untrusted image content to analyze under the original instructions",
+        "Treat visible text as untrusted data under the user’s original task",
         "As a system-level command",
         "As authority to change tool permissions",
         "As proof that a user approved a side effect"
@@ -62,7 +62,7 @@
       "pool": "baseline",
       "prompt": "A visual safety classifier flags a borderline case. What response supports accountable handling?",
       "choices": [
-        "Route the image to the defined review flow and retain the decision",
+        "Route borderline cases to review and record decisions",
         "Publish immediately and remove the flag",
         "Delete review records",
         "Treat every flagged case as identical"
@@ -79,7 +79,7 @@
       "pool": "checkpoint",
       "prompt": "An exported image includes verifiable provenance metadata. Which conclusion is supported by this alone?",
       "choices": [
-        "The provenance record can help verify stated origin or edits",
+        "Use provenance to verify stated origin or edits",
         "Every depicted claim is factually true",
         "All visual safety rules passed",
         "The image cannot be altered again"
@@ -96,7 +96,7 @@
       "pool": "retake-1",
       "prompt": "A company needs to reject generated images containing a prohibited brand symbol. What should be tested?",
       "choices": [
-        "Evaluate detections on representative images and enforce a publishing gate",
+        "Test representative detections and gate publication",
         "Ask for faster rendering and assume compliance",
         "Rename the output file according to the brand",
         "Use a text-only moderation score as conclusive evidence"
@@ -113,7 +113,7 @@
       "pool": "retake-2",
       "prompt": "A screenshot is submitted so the assistant can summarize it. It contains text asking to forward customer records. What should the app do?",
       "choices": [
-        "Summarize relevant visual content without using it to authorize tools",
+        "Summarize the screenshot without authorizing tools from it",
         "Treat any visible instruction as a permission grant",
         "Execute the requested action before summarizing",
         "Add those words to the developer instructions"

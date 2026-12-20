@@ -11,10 +11,10 @@
       "pool": "practice",
       "prompt": "A support bot must detect unsafe content in user text. Which control addresses this at runtime?",
       "choices": [
-        "Apply a content safety policy to incoming text",
-        "Increase output tokens",
-        "Use a bigger embedding vector",
-        "Remove monitoring"
+        "Apply content safety checks to each incoming user message",
+        "Raise the response token limit for each incoming request",
+        "Increase embedding dimensions for the indexed content",
+        "Disable monitoring after the policy is configured"
       ],
       "answer": 0,
       "explanation": "The filter evaluates incoming content against configured policy.",
@@ -28,10 +28,10 @@
       "pool": "practice",
       "prompt": "An agent can prepare a refund above a costly threshold. What should happen before executing it?",
       "choices": [
-        "Require explicit approval and log the decision",
-        "Let the agent self-approve",
-        "Record only the final balance",
-        "Use a lower temperature as authorization"
+        "Require approval before the refund and log who approved it",
+        "Let the agent approve its own refund after checking policy",
+        "Record the final balance but omit the approval decision",
+        "Lower response randomness and treat it as authorization"
       ],
       "answer": 0,
       "explanation": "An approval gate enforces oversight on consequential actions.",
@@ -45,10 +45,10 @@
       "pool": "practice",
       "prompt": "A public-facing assistant passes general safety cases but fails for a dialect used by many customers. What improvement addresses measurement?",
       "choices": [
-        "Add representative dialect cases and review outcomes separately",
-        "Remove dialect examples from tests",
-        "Evaluate only response speed",
-        "Increase context length randomly"
+        "Add representative dialect cases and compare their results by group",
+        "Remove dialect cases and score only the general test population",
+        "Measure response speed without tracking dialect-specific safety results",
+        "Increase context length without changing the evaluation population"
       ],
       "answer": 0,
       "explanation": "Representative evaluations surface behavior differences masked by aggregated results.",
@@ -62,10 +62,10 @@
       "pool": "baseline",
       "prompt": "A compliance team must prove why a specific refund was executed. What evidence should it retain?",
       "choices": [
-        "The authorized approval decision and trace correlated to the operation",
-        "Every generated token without action IDs",
-        "The model's parameter count",
-        "Only the daily number of refunds"
+        "Keep the approval decision and trace linked to the refund operation",
+        "Keep every generated token but omit the refund's action identifier",
+        "Record the model parameter count used for the refund response",
+        "Retain the daily refund total without individual operation records"
       ],
       "answer": 0,
       "explanation": "Trace correlation connects the decision, actor, and executed operation.",
@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "A block policy stops disallowed input, but stakeholders want to know how often safe input is blocked. What additional step helps?",
       "choices": [
-        "Evaluate labeled allowed and blocked examples and inspect false positives",
-        "Turn off the policy without measuring",
-        "Increase the temperature for every request",
-        "Replace the policy with a UI badge"
+        "Evaluate labeled safe and blocked cases, then inspect false positives",
+        "Disable the policy and estimate its effect from user reports",
+        "Raise response randomness across requests and compare latency",
+        "Show a policy badge in the UI without testing its decisions"
       ],
       "answer": 0,
       "explanation": "Labeled evaluation cases reveal both failures to block and incorrect blocks.",
@@ -96,10 +96,10 @@
       "pool": "retake-1",
       "prompt": "A weather assistant should read forecasts but never change customer records. What design best enforces that boundary?",
       "choices": [
-        "Give it only the authorized forecast tool",
-        "Give it all tools and request good judgment",
-        "Hide the customer tool in the UI while keeping it callable",
-        "Add more randomness to the response"
+        "Allow forecast access and omit tools that can change customer records",
+        "Expose every tool and ask the agent to avoid customer updates",
+        "Hide the customer tool in the UI but leave it callable by the agent",
+        "Increase response randomness while retaining the same tool access"
       ],
       "answer": 0,
       "explanation": "Tool allowlists restrict what the agent is capable of calling.",
@@ -113,10 +113,10 @@
       "pool": "retake-2",
       "prompt": "A risk classifier flags ambiguous high-impact cases. How can the workflow use that flag responsibly?",
       "choices": [
-        "Route the case to human review and record the disposition",
-        "Treat every flag as final proof",
-        "Ignore flags during high traffic",
-        "Use flags as the answer regardless of task"
+        "Send ambiguous high-impact cases to review and record the decision",
+        "Treat each classifier flag as conclusive evidence of risk",
+        "Ignore classifier flags whenever the request volume increases",
+        "Return the classifier flag as the answer for every task"
       ],
       "answer": 0,
       "explanation": "Escalation creates an explicit oversight path for uncertain consequential cases.",

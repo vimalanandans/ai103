@@ -79,10 +79,10 @@
       "pool": "checkpoint",
       "prompt": "A program uses separate deployments for text-only and image understanding requests. Where should capability selection occur?",
       "choices": [
-        "At the application's input routing boundary before invocation",
-        "After displaying the model answer",
-        "In the local browser cache",
-        "In the Git branch name"
+        "Route by input capability before model invocation",
+        "Choose input capability after the model response has appeared",
+        "Read the browser cache to select the right deployment capability",
+        "Set the Git branch name to the image-processing deployment"
       ],
       "answer": 0,
       "explanation": "Route based on required input capabilities before choosing the deployment.",
@@ -96,7 +96,7 @@
       "pool": "retake-1",
       "prompt": "The same script must work from a developer shell and a deployed workload. What should smoke tests exercise?",
       "choices": [
-        "The configured endpoint and deployment using each intended identity",
+        "Test the configured endpoint and deployment with each identity",
         "Always use the developer administrator identity",
         "Call whichever endpoint resolves fastest",
         "Omit authentication and check the version number"
@@ -150,7 +150,7 @@
         "Bound retries for transient failures and surface persistent configuration errors",
         "Retry both forever",
         "Ignore both errors and show success",
-        "Resolve the model from an unrelated resource group"
+        "Retry every failure until it succeeds, including an invalid deployment name"
       ],
       "answer": 0,
       "explanation": "Retry decisions should reflect whether the failure can recover.",
