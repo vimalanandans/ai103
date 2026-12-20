@@ -15,6 +15,8 @@ Build a course companion that helps learners explain an Azure decision, try it i
 | Task | Skill |
 | --- | --- |
 | Architecture, code, schema, and developer documentation | [ai103-development](.agents/skills/ai103-development/SKILL.md) |
+| Folder placement, repository cleanup, and safe file moves | [ai103-repository-organization](.agents/skills/ai103-repository-organization/SKILL.md) |
+| README, lesson, runbook, and guide hierarchy | [ai103-documentation-structure](.agents/skills/ai103-documentation-structure/SKILL.md) |
 | Lesson content and question authoring | [ai103-course-authoring](.agents/skills/ai103-course-authoring/SKILL.md) |
 | Scoring, retakes, archives, and spaced review | [ai103-assessment](.agents/skills/ai103-assessment/SKILL.md) |
 | Learner UI, accessibility, and browser verification | [ai103-learning-ux](.agents/skills/ai103-learning-ux/SKILL.md) |
